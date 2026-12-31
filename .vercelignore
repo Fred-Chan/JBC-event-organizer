@@ -2,6 +2,7 @@
 .git/
 .gitignore
 .vercel/
+.env.local
 *.docx
 scripts/
 __pycache__/
