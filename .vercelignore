@@ -1,0 +1,7 @@
+.DS_Store
+.git/
+.gitignore
+.vercel/
+*.docx
+scripts/
+__pycache__/

@@ -1,0 +1,1967 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JBC 活动组织者全流程指南</title>
+<style>
+:root {
+  --navy:#0F2942; --blue:#2563EB; --blue-soft:#EFF6FF; --red:#DC2626; --green:#059669; --amber:#D97706;
+  --ink:#334155; --ink-strong:#0F172A; --muted:#64748B; --bg:#F7F8FA; --side:#F8FAFC;
+  --card:#FFFFFF; --border:#E2E8F0; --border-soft:#EEF2F6;
+  --prose-max:740px; --wide-max:920px; --body-size:16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin:0;
+  font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.92;
+  letter-spacing:0.015em;
+  font-size:var(--body-size);
+  -webkit-font-smoothing:antialiased;
+}
+body.font-lg { --body-size:17.5px; }
+
+/* Subtle Top Reading Progress Bar */
+.read-progress {
+  position:fixed; top:0; left:0; width:0%; height:3px; z-index:100;
+  background:linear-gradient(90deg, #3B82F6 0%, #0EA5E9 55%, #10B981 100%);
+  transition:width .12s ease-out;
+  pointer-events:none;
+}
+
+.layout {
+  display:grid;
+  grid-template-columns:272px minmax(0,1fr);
+  max-width:1460px;
+  margin:0 auto;
+  min-height:100vh;
+}
+
+/* Calm, Light-Tinted Editorial Sidebar */
+aside.sidebar {
+  position:sticky; top:0; height:100vh; overflow-y:auto;
+  background:var(--side);
+  color:var(--ink);
+  padding:26px 16px 32px;
+  border-right:1px solid var(--border);
+  display:flex; flex-direction:column;
+}
+aside.sidebar::-webkit-scrollbar { width:5px; }
+aside.sidebar::-webkit-scrollbar-thumb { background:#CBD5E1; border-radius:99px; }
+
+.brand { font-size:16px; font-weight:800; color:var(--ink-strong); margin-bottom:3px; letter-spacing:-0.01em; }
+.brand-sub { font-size:12px; color:var(--muted); margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--border); }
+
+/* Reading Comfort Controls */
+.comfort-box {
+  background:#FFFFFF; border:1px solid var(--border); border-radius:10px;
+  padding:10px; margin-bottom:14px; display:flex; flex-direction:column; gap:8px;
+}
+.comfort-row { display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:11.8px; color:var(--muted); font-weight:600; }
+.seg-ctrl { display:inline-flex; background:#F1F5F9; border-radius:7px; padding:2px; gap:2px; }
+.seg-btn {
+  border:none; background:transparent; color:#475569; font-size:11.5px; font-weight:700;
+  padding:4px 8px; border-radius:5px; cursor:pointer; font-family:inherit; transition:all .15s;
+}
+.seg-btn.active { background:#FFFFFF; color:var(--blue); box-shadow:0 1px 3px rgba(15,23,42,0.08); }
+.toc-search {
+  width:100%; border:1px solid var(--border); border-radius:8px; padding:6px 10px;
+  font-size:12.5px; color:var(--ink-strong); background:#F8FAFC; font-family:inherit; outline:none;
+  transition:border-color .15s, background .15s;
+}
+.toc-search:focus { border-color:#93C5FD; background:#FFFFFF; }
+
+nav.toc-nav { flex:1; }
+.toc-link {
+  display:block; color:#475569; text-decoration:none; font-size:13px; line-height:1.45;
+  padding:7px 10px; border-radius:8px; margin-bottom:2px; transition:all .15s;
+  border-left:2.5px solid transparent;
+}
+.toc-link:hover { background:#EEF2F6; color:var(--ink-strong); text-decoration:none; }
+.toc-link.active {
+  background:var(--blue-soft); color:var(--blue); font-weight:700; border-left-color:var(--blue);
+}
+.toc-l3 { padding-left:22px; font-size:12px; color:#64748B; padding-top:5px; padding-bottom:5px; }
+.toc-link.toc-hidden { display:none; }
+
+.side-actions {
+  margin-top:18px; padding-top:14px; border-top:1px solid var(--border);
+  display:flex; flex-direction:column; gap:7px;
+}
+.print-btn {
+  width:100%; background:#FFFFFF; color:var(--ink-strong); border:1px solid var(--border);
+  border-radius:9px; padding:8.5px 12px; font-weight:700; font-size:12.5px; cursor:pointer;
+  text-align:center; text-decoration:none; display:block; font-family:inherit; transition:all .15s;
+}
+.print-btn:hover { background:#F1F5F9; border-color:#CBD5E1; text-decoration:none; }
+.calc-jump { background:#EFF6FF; color:#1D4ED8; border-color:#BFDBFE; }
+.calc-jump:hover { background:#DBEAFE; }
+.chk-jump { background:#ECFDF5; color:#047857; border-color:#A7F3D0; }
+.chk-jump:hover { background:#D1FAE5; }
+
+/* Spacious Editorial Reading Sheet */
+main.content {
+  padding:48px 72px 108px;
+  background:var(--card);
+  min-width:0;
+}
+.chapter-sec {
+  max-width:var(--wide-max);
+  margin:0 auto;
+  padding-top:56px;
+  margin-top:48px;
+  border-top:1px solid var(--border-soft);
+}
+.chapter-sec.chapter-intro {
+  padding-top:0;
+  margin-top:0;
+  border-top:none;
+}
+/* Focus Mode: One Calm Chapter at a Time */
+body.focus-mode .chapter-sec { display:none; padding-top:12px; margin-top:0; border-top:none; }
+body.focus-mode .chapter-sec.is-focused { display:block; animation:fadeInSoft .22s ease; }
+@keyframes fadeInSoft { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+
+/* Constrain Prose Measure for Effortless Scanning */
+.chapter-sec > h1, .chapter-sec > h2, .chapter-sec > h3, .chapter-sec > h4,
+.chapter-sec > p, .chapter-sec > ul, .chapter-sec > ol,
+.chapter-sec > blockquote, .chapter-sec > .callout, .chapter-sec > .formula-box, .chapter-sec > hr {
+  max-width:var(--prose-max);
+}
+
+.hero-cover { max-width:var(--wide-max); margin-bottom:36px; }
+.hero-cover img { width:100%; border-radius:16px; display:block; box-shadow:0 12px 32px rgba(15,41,66,0.11); }
+
+.ch-kicker {
+  display:inline-block; font-size:12px; font-weight:700; letter-spacing:0.1em;
+  color:var(--blue); background:var(--blue-soft); padding:3px 11px; border-radius:999px;
+  margin-bottom:12px;
+}
+h1 { font-size:34px; color:var(--ink-strong); margin:0 0 20px; line-height:1.3; letter-spacing:-0.015em; font-weight:800; }
+h2 {
+  font-size:25px; color:var(--ink-strong); margin:0 0 24px; line-height:1.35;
+  letter-spacing:-0.01em; font-weight:800; scroll-margin-top:28px;
+}
+h3 {
+  font-size:18.5px; color:#1E3A5F; margin:42px 0 14px; line-height:1.4;
+  font-weight:800; scroll-margin-top:28px;
+}
+h4 { font-size:16px; color:var(--ink-strong); margin:28px 0 12px; font-weight:700; }
+p { margin:0 0 20px; }
+strong { color:var(--ink-strong); font-weight:700; }
+hr { border:none; border-top:1px solid var(--border-soft); margin:42px 0; }
+
+/* Calm, Borderless-Box Callouts & Quotes */
+blockquote {
+  margin:24px 0 28px; padding:18px 24px;
+  background:#F8FAFC; border-left:3.5px solid #94A3B8;
+  border-radius:0 12px 12px 0; color:#475569; font-size:15px; line-height:1.88;
+}
+.callout {
+  margin:26px 0 30px; padding:20px 24px; border-radius:12px;
+  border:none; border-left:4px solid;
+}
+.callout-title { font-weight:800; font-size:14.5px; margin-bottom:8px; letter-spacing:0.01em; }
+.callout-body { font-size:14.8px; line-height:1.85; }
+.callout-tip { background:#F0FDF4; border-left-color:#10B981; color:#14532D; }
+.callout-important { background:#F0F7FF; border-left-color:#3B82F6; color:#1E3A8A; }
+.callout-caution { background:#FEF2F2; border-left-color:#EF4444; color:#7F1D1D; }
+.callout-note { background:#F8FAFC; border-left-color:#64748B; color:#334155; }
+
+.formula-box {
+  background:#F8FAFC; color:var(--navy); border:1px solid var(--border);
+  font-weight:700; font-size:16px; text-align:center; padding:18px 24px;
+  border-radius:12px; margin:26px 0 30px; letter-spacing:0.02em;
+}
+
+/* Spacious Diagrams & Click-to-Zoom */
+figure.diagram {
+  max-width:var(--wide-max); margin:34px 0 42px; text-align:center; break-inside:avoid;
+}
+figure.diagram img {
+  width:100%; height:auto; border-radius:14px; border:1px solid var(--border);
+  box-shadow:0 8px 26px rgba(15,23,42,0.06); cursor:zoom-in; transition:transform .18s ease, box-shadow .18s ease;
+}
+figure.diagram img:hover { box-shadow:0 12px 32px rgba(15,23,42,0.11); }
+figure.diagram figcaption { font-size:13px; color:var(--muted); margin-top:12px; font-weight:500; }
+
+/* Airy Editorial Tables (No Noisy Vertical Gridlines) */
+.table-wrap {
+  max-width:var(--wide-max); overflow-x:auto; margin:26px 0 34px;
+  border:1px solid var(--border); border-radius:12px; background:#FFFFFF;
+}
+table { width:100%; border-collapse:collapse; font-size:14.5px; line-height:1.72; background:#FFF; }
+th {
+  background:#F8FAFC; color:#475569; font-weight:700; text-align:left;
+  padding:13px 16px; border-bottom:1.5px solid var(--border); border-right:none; border-left:none; border-top:none;
+  font-size:13.5px; white-space:nowrap;
+}
+td {
+  padding:14px 16px; border-bottom:1px solid var(--border-soft); border-right:none; border-left:none; border-top:none;
+  vertical-align:top; color:var(--ink);
+}
+tbody tr:last-child td { border-bottom:none; }
+tbody tr:hover { background:#FAFBFD; }
+td:first-child { white-space:nowrap; }
+td:first-child strong { white-space:normal; }
+
+/* Calm Inline Code */
+code {
+  font-family:'SF Mono',Menlo,monospace; font-size:13px;
+  background:#F1F5F9; color:#334155; padding:2px 7px; border-radius:6px;
+}
+
+/* Breathable Lists & Crisp Multi-Level Hierarchy */
+ul.guide-list, ol.guide-olist { padding-left:24px; margin:14px 0 24px; }
+li { margin-bottom:14px; padding-left:4px; }
+li::marker { color:#64748B; font-weight:700; }
+ol.guide-olist > li::marker { color:var(--blue); font-weight:800; }
+ul.nested-list, ol.nested-list {
+  margin:10px 0 6px;
+  padding-left:22px;
+  border-left:2px solid var(--border-soft);
+}
+ul.nested-list { list-style-type:circle; }
+ul.nested-list > li, ol.nested-list > li {
+  margin-bottom:9px;
+  font-size:0.96em;
+  color:#475569;
+}
+ul.nested-list > li:last-child, ol.nested-list > li:last-child { margin-bottom:2px; }
+ul.nested-list li.task-item { margin-left:-16px; padding:5px 10px; }
+li.task-item { list-style:none; margin-left:-22px; padding:7px 12px; border-radius:8px; margin-bottom:6px; transition:background .15s; }
+li.task-item:hover { background:#F8FAFC; }
+li.task-item input[type="checkbox"] { width:16px; height:16px; accent-color:var(--blue); vertical-align:middle; margin-right:9px; cursor:pointer; }
+
+a { color:var(--blue); text-decoration:none; }
+a:hover { text-decoration:underline; }
+
+/* Chapter Prev / Next Pager (shown in Focus Mode) */
+.focus-pager {
+  display:none; max-width:var(--wide-max); margin:48px auto 0; padding-top:24px;
+  border-top:1px solid var(--border); justify-content:space-between; gap:16px;
+}
+body.focus-mode .focus-pager { display:flex; }
+.fp-btn {
+  flex:1; max-width:48%; background:#F8FAFC; border:1px solid var(--border); border-radius:12px;
+  padding:14px 18px; cursor:pointer; text-align:left; font-family:inherit; transition:all .15s;
+}
+.fp-btn:hover { background:#EFF6FF; border-color:#93C5FD; }
+.fp-btn.fp-next { text-align:right; margin-left:auto; }
+.fp-btn:disabled { opacity:0.35; cursor:default; pointer-events:none; }
+.fp-dir { font-size:11.5px; color:var(--muted); font-weight:700; margin-bottom:4px; }
+.fp-name { font-size:14.5px; color:var(--ink-strong); font-weight:700; }
+
+/* Diagram Click-to-Zoom Lightbox */
+.img-lightbox {
+  position:fixed; inset:0; z-index:200; background:rgba(15,23,42,0.86);
+  display:none; align-items:center; justify-content:center; padding:28px; cursor:zoom-out;
+  backdrop-filter:blur(4px);
+}
+.img-lightbox.open { display:flex; }
+.img-lightbox img {
+  max-width:94vw; max-height:90vh; border-radius:12px; box-shadow:0 24px 60px rgba(0,0,0,0.45); background:#FFF;
+}
+
+@media (max-width:1080px) {
+  main.content { padding:36px 36px 80px; }
+}
+@media (max-width:920px) {
+  .layout { grid-template-columns:1fr; }
+  aside.sidebar { position:static; height:auto; border-right:none; border-bottom:1px solid var(--border); }
+  main.content { padding:24px 20px 64px; }
+  td:first-child { white-space:normal; }
+}
+@media print {
+  aside.sidebar,.side-actions,.calc-tabs,.calc-bar,.read-progress,.focus-pager,.img-lightbox { display:none!important; }
+  .layout { display:block; }
+  main.content { box-shadow:none; padding:0; }
+  body.focus-mode .chapter-sec { display:block!important; }
+  .chapter-sec { border-top:none; padding-top:0; margin-top:0; page-break-before:always; }
+  .chapter-sec.chapter-intro { page-break-before:auto; }
+  figure.diagram,table,.callout { break-inside:avoid; }
+}
+
+.calc-suite {
+  margin: 24px 0 32px;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #FFFFFF;
+  box-shadow: 0 8px 28px rgba(15, 41, 66, 0.08);
+}
+.calc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  background: #0F2942;
+  padding: 8px 10px 0;
+  gap: 6px;
+}
+.calc-tab {
+  border: none;
+  background: rgba(255,255,255,0.1);
+  color: #CBD5E1;
+  padding: 10px 16px;
+  border-radius: 9px 9px 0 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all .15s ease;
+}
+.calc-tab:hover { background: rgba(255,255,255,0.18); color: #FFF; }
+.calc-tab.active { background: #FFFFFF; color: #0F2942; }
+.calc-panel { display: none; padding: 20px 22px 24px; }
+.calc-panel.active { display: block; }
+.calc-bar {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px;
+  padding: 12px 14px; margin-bottom: 14px;
+}
+.calc-field { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: #475569; font-weight: 600; }
+.calc-field input, .calc-field select {
+  padding: 6px 9px; border: 1px solid #CBD5E1; border-radius: 7px;
+  font-size: 13px; color: #0F2942; background: #FFF; font-family: inherit;
+  min-width: 78px;
+}
+.calc-btn {
+  border: none; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 700;
+  cursor: pointer; font-family: inherit; transition: all .15s;
+}
+.btn-primary { background: #1D63DC; color: #FFF; }
+.btn-primary:hover { background: #1E40AF; }
+.btn-green { background: #059669; color: #FFF; }
+.btn-green:hover { background: #047857; }
+.btn-amber { background: #F59E0B; color: #0F2942; }
+.btn-amber:hover { background: #D97706; color: #FFF; }
+.btn-ghost { background: #E2E8F0; color: #334155; }
+.btn-ghost:hover { background: #CBD5E1; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px; margin: 14px 0;
+}
+.kpi {
+  background: #F8FAFC; border: 1px solid #DCE4EE; border-left: 4px solid #1D63DC;
+  border-radius: 9px; padding: 10px 12px;
+}
+.kpi .k-lbl { font-size: 11.5px; color: #64748B; font-weight: 600; }
+.kpi .k-val { font-size: 20px; font-weight: 800; color: #0F2942; margin: 2px 0; }
+.kpi .k-sub { font-size: 11px; color: #059669; font-weight: 600; }
+.calc-tbl-wrap { overflow-x: auto; max-height: 430px; overflow-y: auto; border: 1px solid #DCE4EE; border-radius: 9px; }
+table.calc-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+table.calc-tbl th { position: sticky; top: 0; background: #0F2942; color: #FFF; padding: 7px 6px; text-align: center; white-space: nowrap; z-index: 2; }
+table.calc-tbl td { border: 1px solid #E2E8F0; padding: 5px 6px; text-align: center; white-space: nowrap; }
+table.calc-tbl tr.cross-row { background: #FEF9C3 !important; }
+table.calc-tbl tr.sum-net { background: #E2E8F0 !important; font-weight: 800; }
+table.calc-tbl tr.sum-rec { background: #D1FAE5 !important; font-weight: 800; color: #065F46; }
+table.calc-tbl select, table.calc-tbl input[type="text"] {
+  padding: 3px 5px; border: 1px solid #CBD5E1; border-radius: 5px; font-size: 12px; font-family: inherit;
+}
+.del-btn { border: none; background: #FEE2E2; color: #B91C1C; border-radius: 5px; padding: 2px 7px; cursor: pointer; font-weight: 700; }
+.script-box {
+  width: 100%; min-height: 170px; padding: 12px; border: 1px solid #CBD5E1; border-radius: 9px;
+  font-family: 'PingFang SC', sans-serif; font-size: 13px; line-height: 1.65; background: #F8FAFC; color: #0F2942;
+}
+.mini-grid-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; width: 100%; }
+.custom-mat-box {
+  background: #EFF6FF; border: 1.5px dashed #93C5FD; border-radius: 10px;
+  padding: 12px 14px; margin-bottom: 14px;
+}
+.custom-mat-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; font-weight: 800; color: #1E3A8A; }
+.custom-mat-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.lv-checks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 12px; color: #1E293B; }
+.lv-checks label { display: inline-flex; align-items: center; gap: 3px; background: #FFF; border: 1px solid #CBD5E1; padding: 3px 8px; border-radius: 6px; cursor: pointer; }
+.custom-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+.c-chip { display: inline-flex; align-items: center; gap: 6px; background: #FFF; border: 1px solid #60A5FA; color: #1E40AF; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.c-chip button { border: none; background: #FEE2E2; color: #B91C1C; border-radius: 50%; width: 18px; height: 18px; cursor: pointer; font-weight: 800; line-height: 1; padding: 0; }
+.custom-col-th { background: #1D4ED8 !important; }
+.custom-num-in { width: 52px; text-align: center; padding: 2px 4px; border: 1px solid #93C5FD; border-radius: 5px; font-size: 12px; background: #F8FAFC; }
+</style>
+</head>
+<body>
+<div class="read-progress" id="read-progress"></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">🤖 JBC 活动组织者指南</div>
+    <div class="brand-sub">V1.3 舒朗阅读 · 计算器 + A4 清单</div>
+    <div class="comfort-box">
+      <div class="comfort-row">
+        <span>阅读模式</span>
+        <div class="seg-ctrl">
+          <button class="seg-btn active" id="mode-all" type="button">全文滚动</button>
+          <button class="seg-btn" id="mode-focus" type="button">按章专注</button>
+        </div>
+      </div>
+      <div class="comfort-row">
+        <span>阅读字号</span>
+        <div class="seg-ctrl">
+          <button class="seg-btn active" id="font-std" type="button">标准</button>
+          <button class="seg-btn" id="font-lg" type="button">舒适大字</button>
+        </div>
+      </div>
+      <input class="toc-search" id="toc-search" type="search" placeholder="🔍 筛选章节或关键词…">
+    </div>
+    <nav class="toc-nav"><a class="toc-link toc-l2" href="#快速导航">快速导航</a>
+<a class="toc-link toc-l2" href="#第一章理念定位与活动体系">第一章：理念、定位与活动体系</a>
+<a class="toc-link toc-l2" href="#第二章组委会搭建岗位分工与志愿者梯队">第二章：组委会搭建、岗位分工与志愿者梯队</a>
+<a class="toc-link toc-l2" href="#第三章全周期筹备时间轴与预算财务规范">第三章：全周期筹备时间轴与预算财务规范</a>
+<a class="toc-link toc-l2" href="#第四章看场评估场馆总平面与安全底线">第四章：看场评估、场馆总平面与安全底线</a>
+<a class="toc-link toc-l2" href="#第五章学术布场核心标准十字站位编号与预组装">第五章：学术布场核心标准——十字站位、编号与预组装</a>
+<a class="toc-link toc-l2" href="#第六章学术布场图标准模板深度拆解脱敏可复用">第六章：学术布场图标准模板深度拆解（脱敏可复用）</a>
+<a class="toc-link toc-l2" href="#第七章六大功能区物料装箱备品冗余与视觉识别">第七章：六大功能区物料装箱、备品冗余与视觉识别</a>
+<a class="toc-link toc-l2" href="#第八章活动日节奏控制执裁管理与领队沟通">第八章：活动日节奏控制、执裁管理与领队沟通</a>
+<a class="toc-link toc-l2" href="#第九章成绩统计零错漏闭环与仲裁防线">第九章：成绩统计“零错漏”闭环与仲裁防线</a>
+<a class="toc-link toc-l2" href="#第十章导视设计仪式颁奖与品宣摄影">第十章：导视设计、仪式颁奖与品宣摄影</a>
+<a class="toc-link toc-l2" href="#第十一章jbc核心数字化组织工具逐项实战手册">第十一章：JBC 核心数字化组织工具逐项实战手册</a>
+<a class="toc-link toc-l3" href="#111jbc学术布场图自动生成工具bbxueshubuchangtuitcccapp">11.1 JBC 学术布场图自动生成工具（bbxueshubuchangtu.itccc.app）</a>
+<a class="toc-link toc-l3" href="#112jbc任务拆分打印工具renwudayinitcccapp">11.2 JBC 任务拆分打印工具（renwudayin.itccc.app）</a>
+<a class="toc-link toc-l3" href="#113jbc现场倒计时提醒生成器jbc-timeritcccapp">11.3 JBC 现场倒计时提醒生成器（jbc-timer.itccc.app）</a>
+<a class="toc-link toc-l3" href="#114队伍位置查询系统bb-team-finderitcccapp">11.4 队伍位置查询系统（bb-team-finder.itccc.app）</a>
+<a class="toc-link toc-l3" href="#115jbc成绩快速统计工具jbc-chengjitongjiitcccapp">11.5 JBC 成绩快速统计工具（jbc-chengjitongji.itccc.app）</a>
+<a class="toc-link toc-l3" href="#116jbc裁判志愿者计分单填写标准培训页jbc-scoring-sheetitcccapp">11.6 JBC 裁判志愿者计分单填写标准培训页（jbc-scoring-sheet.itccc.app）</a>
+<a class="toc-link toc-l2" href="#第十二章jbc实用计算器套件与物料分装模板">第十二章：JBC 实用计算器套件与物料分装模板</a>
+<a class="toc-link toc-l2" href="#第十三章活动后复盘收尾与生态增长飞轮">第十三章：活动后复盘收尾与生态增长飞轮</a>
+<a class="toc-link toc-l2" href="#实用附录可直接打印勾选">实用附录（可直接打印勾选）</a>
+<a class="toc-link toc-l3" href="#附录ajbc看场踩点15项必核表">附录 A：JBC 看场踩点 15 项必核表</a>
+<a class="toc-link toc-l3" href="#附录bt-1布场完毕活动日开场前30项现场检查清单">附录 B：T-1 布场完毕 &amp; 活动日开场前 30 项现场检查清单</a>
+<a class="toc-link toc-l3" href="#附录c现场印刷与报到包标准清单">附录 C：现场印刷与报到包标准清单</a>
+<a class="toc-link toc-l3" href="#附录d各级别奖牌奖杯采购比例测算参考表">附录 D：各级别奖牌/奖杯采购比例测算参考表</a>
+<a class="toc-link toc-l3" href="#附录e高频现场应急与异常处置速查卡">附录 E：高频现场应急与异常处置速查卡</a></nav>
+    <div class="side-actions">
+      <a class="print-btn calc-jump" href="#jbc-calc-suite">🧮 直达在线计算器套件</a>
+      <a class="print-btn chk-jump" href="./checklists.html">📋 打印各模块 A4 检查清单</a>
+      <button class="print-btn" onclick="window.print()" type="button">🖨️ 打印 / 导出 PDF 手册</button>
+    </div>
+  </aside>
+  <main class="content">
+    <section class="chapter-sec chapter-intro" data-sec="intro" data-title="封面与前言">
+<div class="hero-cover"><img src="./assets/cover-jbc-guide.png" alt="JBC 活动组织者全流程指南封面"></div>
+<h1 id="jbc活动组织者全流程指南">JBC 活动组织者全流程指南</h1>
+<blockquote><strong>版本</strong>：V1.0（实战精编图文版）<br><strong>适用对象</strong>：JBC（Junior Botball Challenge）城市站主办方、亚洲分会筹备组、国际大会中国分会场执行团队、合作学校及核心志愿者统筹<br><strong>编写依据</strong>：整合 2024–2026 年 <strong>30+ 场</strong> JBC 历次活动记录（北京、上海、深圳、广州、佛山、东莞、杭州、成都、西安、长沙、青岛及泰国曼谷海外场）与 <strong>248 条</strong>实战复盘教训，融合《Botball开放挑战组织手册》《Botball开放挑战城市站组织指南》《裁判员执裁流程》等官方执行规范编撰而成。</blockquote>
+<div class="callout callout-important"><div class="callout-title">📌 关键红线</div><div class="callout-body"><strong>官方标准命名与合规宣传红线</strong>：开放挑战城市站唯一标准名称为 <strong><code>Botball国际教育机器人大会开放挑战 XX 城市站</code></strong>。对外宣传须统一使用官方素材包（微信服务号：<code>ITCCC人工智能空间站</code>；官方邮箱：<code>Botball@itccc.org.cn</code>），严禁自制非官方物料、擅自更改命名或使用夸大/违规定位表述。</div></div>
+</section>
+<section class="chapter-sec" data-sec="快速导航" data-title="快速导航">
+<h2 id="快速导航">快速导航</h2>
+<div class="table-wrap"><table><thead><tr><th>章节</th><th>核心主题</th><th>配套专图、模板与一线实拍</th></tr></thead><tbody><tr><td><a href="#第一章理念定位与活动体系">第一章</a></td><td>核心理念、三层级规模矩阵与八大级别基准</td><td><code>图 01</code> 体系总览 · <code>实拍 01–02</code> 全景与现场</td></tr><tr><td><a href="#第二章组委会搭建岗位分工与志愿者梯队">第二章</a></td><td>九大模块职责、精简兼岗模式与 V1/V3/T3 梯队</td><td><code>图 02</code> 架构对照 · <code>实拍 03</code> 志愿者协同</td></tr><tr><td><a href="#第三章全周期筹备时间轴与预算财务规范">第三章</a></td><td>T-8 周至 T+2 周甘特图、报名封版与财务核账</td><td><code>图 03</code> 全周期筹备甘特图</td></tr><tr><td><a href="#第四章看场评估场馆总平面与安全底线">第四章</a></td><td>看场 12 维度、四层递进总平面、立体鸟瞰导览与安全动线</td><td><code>图 04</code> 平面 · <code>图 12</code> 立体鸟瞰导览 · <code>实拍 04–05</code></td></tr><tr><td><a href="#第五章学术布场核心标准十字站位编号与预组装">第五章</a></td><td>十字站位最小单元、6 条编号铁律与贴标提效法</td><td><code>图 05</code> 十字单元 · <code>实拍 06–07</code> 实景与贴标</td></tr><tr><td><a href="#第六章学术布场图标准模板深度拆解脱敏可复用">第六章</a></td><td>三表联动、三种级别排布形态、黄标异常与一表五用</td><td><code>图 11</code> 模板拆解 · 附脱敏 <code>.xlsx</code> 模板</td></tr><tr><td><a href="#第七章六大功能区物料装箱备品冗余与视觉识别">第七章</a></td><td>六大物料箱清单、5%–50% 备品率与马甲挂绳色卡</td><td><code>图 06</code> 物料箱色卡 · <code>实拍 09–10</code> 物料与识别</td></tr><tr><td><a href="#第八章活动日节奏控制执裁管理与领队沟通">第八章</a></td><td>三套时间轴、后台调度鸟瞰图、任务发布四步序与执裁细则</td><td><code>图 07</code> 节奏 · <code>图 13</code> 后台运营鸟瞰 · <code>实拍 11</code></td></tr><tr><td><a href="#第九章成绩统计零错漏闭环与仲裁防线">第九章</a></td><td>5 步防积压闭环、带框核对表与发布前 6 条红线</td><td><code>图 08</code> 成统闭环 · <code>实拍 12</code> 成统区与分桶</td></tr><tr><td><a href="#第十章导视设计仪式颁奖与品宣摄影">第十章</a></td><td>三段式标牌、场内立柱与软围挡、颁奖分流通道与喔图品宣</td><td><code>图 09</code> 导视与颁奖 · <code>实拍 13–16</code> 导视、分区与领奖分流</td></tr><tr><td><a href="#第十一章jbc核心数字化组织工具逐项实战手册">第十一章</a></td><td>6 大核心官方工具逐项拆解（含计分单填写培训与操作 SOP）</td><td><code>图 10</code> 全景 · <code>工具界面 01–02</code> 实操图解</td></tr><tr><td><a href="#第十二章jbc实用计算器套件与物料分装模板">第十二章</a></td><td>4 合 1 网页在线计算器 + 裁判物料分装公式模板</td><td>在线实时计算 · 脱敏公式 <code>.xlsx</code> 模板</td></tr><tr><td><a href="#第十三章活动后复盘收尾与生态增长飞轮">第十三章</a></td><td>T+14 天收尾清单、经验入库闭环与长效生态留存</td><td>复盘飞轮与长期增长动作</td></tr><tr><td><a href="#实用附录可直接打印勾选">实用附录</a></td><td><strong>10 套独立可打印 A4 模块清单</strong>、看场表、30 项验收、印刷/报到包、奖牌比例、应急卡</td><td>网页筛选打印 + 10 页 A4 套装 PDF</td></tr></tbody></table></div>
+</section>
+<section class="chapter-sec" data-sec="第一章理念定位与活动体系" data-title="第一章：理念、定位与活动体系">
+<div class="ch-kicker">第一章</div>
+<h2 id="第一章理念定位与活动体系">理念、定位与活动体系</h2>
+<h3 id="11活动组织的核心哲学">1.1 活动组织的核心哲学</h3>
+<p>无论活动规模是 80 支队伍的校内城市站，还是 3,000 人的国际大会，组织者在做每一个临场决策时，都应回到以下四条底层原则（融合国际青少年机器人活动核心精神与 JBC 本土实践）：</p>
+<ol class="guide-olist">
+<li><strong>这是一场属于孩子的科技庆典（Make It Fun）</strong>  <br>通过富有节奏感的主持播报、清晰友好的动线、充满仪式感的颁奖与即时徽章激励，让现场充满正向能量，而不是压抑紧张的考场。
+</li>
+<li><strong>尊重孩子的每一份努力（Respect the Work of the Children）</strong>  <br>孩子们为了活动经历了数周乃至数月的搭建与调试。裁判、志愿者与工作人员必须认真对待每一次演示、每一张计分单和每一次提问，让孩子感受到自己的作品被郑重看见。
+</li>
+<li><strong>坚持“达标即享荣誉”，不设获奖名额上限</strong>  <br>JBC 的独特魅力在于<strong>不限制各奖等的获奖名额</strong>——只要队伍达到对应的任务完成标准，即可获得金奖、一等奖或晋级资格。同时通过“低门槛即时反馈 + 附加/神秘任务梯度”，既不让低龄或初学者空手而归，也为高阶队员提供足够的成就感与区分度。
+</li>
+<li><strong>质量优先于效率，把委屈与混乱降到最低（Minimize Grief &amp; Disappointment）</strong>  <br>当现场面临突发取舍时，先评估“受影响的队伍数量”与“孩子的真实体验”。宁可预留更充裕的午休与复核时间，也绝不为了赶进度而草率发布错误成绩或压缩孩子应有的挑战机会。
+</li>
+</ol>
+<figure class="diagram"><img src="./assets/photos/photo-01-stadium-panorama.png" alt="大型体育馆 JBC 活动全场全景实拍" loading="lazy"><figcaption>大型体育馆 JBC 活动全场全景实拍</figcaption></figure>
+<h3 id="12jbc三层级活动体系与八大挑战级别">1.2 JBC 三层级活动体系与八大挑战级别</h3>
+<figure class="diagram"><img src="./assets/01-jbc-event-tiers.png" alt="JBC 活动三层级体系与全级别配置总览" loading="lazy"><figcaption>JBC 活动三层级体系与全级别配置总览</figcaption></figure>
+<h4 id="面积与容量快速测算公式">面积与容量快速测算公式</h4>
+<p>根据历次 JBC 城市站、亚洲分会及水立方/体育馆实测经验，场馆可用净面积（扣除固定看台、不可移动篮球架、舞台投影区、储物死角与立柱）可按以下经验公式预估：</p>
+<p>$\text{所需净场地面积（㎡）} \approx \text{单场同场学生人数} \times (3 \sim 4\ \text{㎡/人}) + 500\ \text{㎡（领队/家长休息区基准）}$</p>
+<ul class="guide-list">
+<li><strong>“一队一图、准备即挑战”标准</strong>：城市站标准配置为 <strong>1 支队伍对应 1 块独立挑战场地</strong>（不额外拆设准备区，场地既是调试准备区也是正式挑战区），图纸标准材质为 <strong>PP 哑光纸（不加雪弗板）</strong>，标准单场挑战时长 <strong>90 分钟</strong>。
+</li>
+<li><strong>紧凑型校内场（约 370–450 ㎡）</strong>：如 22m × 18m 体育馆，按 4 队 1 场地（含底板或紧贴布置）可容纳约 52–72 支队伍/场；超过此密度会导致桌间距小于 0.5m，通道拥堵。
+</li>
+<li><strong>标准中型场（1,500–2,400 ㎡）</strong>：如水立方网球场（40m × 60m = 2,400 ㎡），可舒适承载单场 400–600 名学生并完整配置舞台、领队区、维修区与独立成统区。
+</li>
+<li><strong>大型区域/国际场（3,500–6,000+ ㎡）</strong>：如岭南明珠体育馆（3,500 ㎡）或首都国际会展中心，需引入大区（A/B/C/D）分级管理和分区区长机制。
+</li>
+</ul>
+<h4 id="八大级别组织参数速查表">八大级别组织参数速查表</h4>
+<div class="table-wrap"><table><thead><tr><th>挑战级别</th><th>面向对象与特点</th><th>典型任务结构（参考）</th><th>建议裁判配比</th><th>特殊场地/执裁要求</th></tr></thead><tbody><tr><td><strong>启蒙级 A</strong></td><td>幼小衔接/低龄启蒙</td><td>3 项任务，每项 2 次机会，半天场</td><td><strong>1 裁判 : 1–2 队</strong></td><td>需靠近卫生间；领队设单独缓冲等候区</td></tr><tr><td><strong>启蒙级 B / C</strong></td><td>低龄搭建与机械操控</td><td>3 项任务，每项 2 次机会，半天场</td><td><strong>1 裁判 : 4 队</strong></td><td>启蒙 B 需硬质平整地面；启蒙 C 任务单禁彩图（黑白清晰）</td></tr><tr><td><strong>探索级 A / B</strong></td><td>现场散件搭建 + 运输</td><td>基础任务保证完成感 + 神秘/附加挑战</td><td><strong>1 裁判 : 4 队</strong></td><td><strong>严格散件检录</strong>（仅履带可预装为“一”字，不可成“O”字）</td></tr><tr><td><strong>入门级 A</strong></td><td>基础编程与操控过渡</td><td>亚洲分会 6 题（满分 150，≥125 一等）；开放挑战满分 60</td><td><strong>1 裁判 : 4 队</strong></td><td>记分单分值写白格便于圈选；每题无限次尝试</td></tr><tr><td><strong>入门级 B</strong></td><td>首个全自主编程级别</td><td>亚洲分会 6 题（≥100 一等，≥75 二等）；开放挑战满分 60</td><td><strong>1 裁判 : 2–4 队</strong></td><td>全自主运行；5 分钟到点若机器仍在运行须等当次跑完</td></tr><tr><td><strong>新秀 / 进阶 / 高手</strong></td><td>高阶全自主机器人</td><td>4 项任务无限次尝试；4 项金奖+奖杯，3 项一等晋级</td><td><strong>1 裁判 : 4 队</strong></td><td><strong>必设集中充电区</strong>；国际大会跨 2 天多轮，需按半天分袋收单</td></tr><tr><td><strong>PRE / 飞行挑战</strong></td><td>专项工程与飞行控制</td><td>专项图纸/无人机起降任务</td><td>按专区配置</td><td>飞行区图纸宜用整张刀刮布增纹理；操作须在启动区黑框内</td></tr></tbody></table></div>
+<div class="callout callout-tip"><div class="callout-title">💡 实战建议</div><div class="callout-body"><strong>开放挑战难度把控提醒（2026 上海/佛山站复盘）</strong>：城市站开放挑战的进阶、高手及入门 B 任务难度切忌过高、路径切忌过长；同时入门 B 与新秀级也要避免“过水”（出现队员刚拿基础分就提前离场、放弃后续题目的现象）。建议在基础任务保证完成感的基础上，叠加 1 道明确的附加/神秘任务拉开梯度。</div></div>
+<figure class="diagram"><img src="./assets/photos/photo-02-kids-in-action.png" alt="现场挑战实景——专注调试、团队协作与亲手验证" loading="lazy"><figcaption>现场挑战实景——专注调试、团队协作与亲手验证</figcaption></figure>
+</section>
+<section class="chapter-sec" data-sec="第二章组委会搭建岗位分工与志愿者梯队" data-title="第二章：组委会搭建、岗位分工与志愿者梯队">
+<div class="ch-kicker">第二章</div>
+<h2 id="第二章组委会搭建岗位分工与志愿者梯队">组委会搭建、岗位分工与志愿者梯队</h2>
+<p>实战组织有一条核心原则：<strong>“不要被满编组织架构吓到——小规模活动允许一人戴多顶帽子，但关键岗位绝不可妥协。”</strong></p>
+<figure class="diagram"><img src="./assets/02-org-chart-modes.png" alt="JBC 组委会模块架构与“理想 vs. 精简一人多岗”对照" loading="lazy"><figcaption>JBC 组委会模块架构与“理想 vs. 精简一人多岗”对照</figcaption></figure>
+<h3 id="21九大标准业务模块职责说明书">2.1 九大标准业务模块职责说明书</h3>
+<div class="table-wrap"><table><thead><tr><th>业务模块</th><th>核心职责（活动前 → 活动中 → 活动后）</th><th>不可妥协的底线</th></tr></thead><tbody><tr><td><strong>① 指挥中心（项目总负责人）</strong></td><td>整体立项、档期与场馆签约、日程编排、预算把控、跨模块协调、维护<strong>唯一的总控流水台账</strong>、应急决策。</td><td>禁止同时兼任现场总裁判长或志愿者统筹（精力必然过载）。</td></tr><tr><td><strong>② 学术与总裁判长</strong></td><td>熟悉规则与判例、主持裁判长/裁判培训、活动前验收场地与道具、掌控挑战节奏、处理规则争议与唯一特殊审批。</td><td><strong>总裁判长只管执裁与仲裁</strong>，不兼管换图跑腿、搬运或后勤杂务；大场配两台对讲机不混频。</td></tr><tr><td><strong>③ 成绩统计组</strong></td><td>设计/测试成统系统与备用公式表、收单初检、带框核对、动态分桶、双人录入、独立交叉复核、发布喜报与证书。</td><td><strong>录入与复核严格分离</strong>；招募按“晚到晚走”排班，核对清零前不赶合影、不赴晚宴。</td></tr><tr><td><strong>④ 志愿者统筹</strong></td><td>招募、筛选与 AI 岗位匹配、组织线上/线下培训、安排提前 15 分钟签到与餐水、统筹机动替补与老志愿者成长培养。</td><td>学术与成统志愿者尽量采用<strong>散招</strong>（不跟学校大巴统走），保障收尾清点时间。</td></tr><tr><td><strong>⑤ 秩序与安保组</strong></td><td>规划并管控凹字形出入口、双层隔离（铁马+一米线）、领队与家长分区、维修区护送、退场交接（须由领队带出）。</td><td>明确并书面化“领队可入场情形清单”；培训必须覆盖精确退场门号。</td></tr><tr><td><strong>⑥ 看场与布场组</strong></td><td>实地看场、输出 CAD/3D 布场图、对接搭建公司进撤场、地毯铺设与地面保护、强电布线与盖线板、三段式标牌落位。</td><td>必须提前一天进场；布场完毕逐项勾选《30 项现场检查清单》。</td></tr><tr><td><strong>⑦ 仪式与颁奖组</strong></td><td>主持词与手卡制作（大场备 6 套）、大屏 PPT 翻页协同、开幕/任务发布/倒计时播报、奖牌奖杯拆袋陈列、颁奖动线与贴纸回收。</td><td>主持人按全天招募并充分彩排；给控台翻页志愿者配对讲机。</td></tr><tr><td><strong>⑧ 报名统筹与财务</strong></td><td>报名系统搭建、年龄核对、截止日即时财务核账、收款账号一致性检查、50 人以上大机构按校区预分装、T+14 天结算。</td><td>报名截止须留 1 周缓冲；微盘/总控表作为全流程唯一数据源。</td></tr><tr><td><strong>⑨ 后勤、品宣与国际接待</strong></td><td>物料采购与分级备品清点、餐水保洁、主视觉打样与喔图分相册直播、VIP/嘉宾接待、国际队伍集中专区与翻译调度。</td><td><strong>核心物料与计分单必须由自有团队运回</strong>；每名摄影师配 1 名志愿者跟拍划勾。</td></tr></tbody></table></div>
+<h3 id="22志愿者v1v3t3三级梯队与招募秘籍">2.2 志愿者“V1 / V3 / T3”三级梯队与招募秘籍</h3>
+<p>在 2026 佛山、深圳、北京等多场活动中，团队验证了极其高效的志愿者分级与赋能体系：</p>
+<ul class="guide-list">
+<li><strong>V1（初次参与的学生志愿者）</strong>：职责必须高度单一化、说明书化（如固定点位引导、检录核对、单组别裁判、颁奖递牌）。<strong>绝不让一名新裁判同时跨 3 个级别执裁</strong>（2026 上海站明确教训）。
+</li>
+<li><strong>V3（多次参与的核心老志愿者）</strong>：熟悉 JBC 文化与节奏，可提拔担任报到分装小组长、仪式组长、秩序组长甚至城市站志愿者统筹（如 2026 深圳站由曾任 2024 广州站储备志愿者的老骨干直接跨城统筹全站志愿者）。<strong>把“成就感与成长通道”做成招募资产</strong>，远胜单纯发补贴。
+</li>
+<li><strong>T3（骨干教师/资深裁判长）</strong>：具备较强规则理解力与控场主动性，担任分区裁判长或学术助理，直接管理 10–25 名一线裁判。
+</li>
+</ul>
+<h4 id="四条经实战验证的志愿者提效技巧">四条经实战验证的志愿者提效技巧</h4>
+<ol class="guide-olist">
+<li><strong>AI 预匹配岗位（2026 北京亚洲分会）</strong>：名单确定后，利用 AI 工具依据志愿者的院校专业与既往志愿经验自动初筛，优先把理工科及有经验者分配至裁判与成统岗，事半功倍。
+</li>
+<li><strong>“提前 15 分钟”报到法（2025 北京站）</strong>：通知文案明确写“8:30 到岗、8:15 报到”，实测 98% 以上志愿者均在 8:30 前全员就位，彻底消除早间开场慌乱。
+</li>
+<li><strong>群名加数字后缀</strong>：要求所有裁判志愿者在微信群将昵称改为 <code>姓名+裁判编号</code>（如 <code>张伟-012</code>），现场紧急联络、找人补位与缺单催收一秒索引。
+</li>
+<li><strong>分场次个人查询页（2026 深圳站）</strong>：多场次活动时，志愿者最常卡壳在“下一场去哪块场地、袋子要换什么道具”。用手机竖屏分装表或查询页面（输入姓名/编号仅看本人信息），并在换场前 10 分钟重发到群里，大幅降低询问成本。
+</li>
+</ol>
+<figure class="diagram"><img src="./assets/photos/photo-03-volunteers-collaboration.png" alt="志愿者舞台纸袋签到与多模块协同现场实拍" loading="lazy"><figcaption>志愿者舞台纸袋签到与多模块协同现场实拍</figcaption></figure>
+</section>
+<section class="chapter-sec" data-sec="第三章全周期筹备时间轴与预算财务规范" data-title="第三章：全周期筹备时间轴与预算财务规范">
+<div class="ch-kicker">第三章</div>
+<h2 id="第三章全周期筹备时间轴与预算财务规范">全周期筹备时间轴与预算财务规范</h2>
+<figure class="diagram"><img src="./assets/03-planning-timeline.png" alt="JBC 活动全周期筹备甘特图" loading="lazy"><figcaption>JBC 活动全周期筹备甘特图</figcaption></figure>
+<h3 id="31分阶段关键动作与防延期红线">3.1 分阶段关键动作与防延期红线</h3>
+<ul class="guide-list">
+<li><strong>T-8 ~ T-6 周（立项、宣传招生与看场；大型亚洲分会/国际大会提前至 4–6 个月）</strong>
+<ul class="guide-list nested-list">
+<li>确定举办日期并同步亚洲组委会输出官方报名通知、城市站推文与海报，<strong>活动前 2 个月以上</strong>启动宣传招生与教练认证。
+</li>
+<li>锁定日期：避开本地区其他大型科创活动、考试周及极端天气高发期，<strong>务必要求场馆至少开放 T-1 下午/晚间进场布场</strong>（铺地毯即需 2 小时）。
+</li>
+<li>实地踩场并完成《看场评估表》，确认公安/消防/街道报备周期与场馆保险要求。
+</li>
+</ul>
+</li>
+<li><strong>T-5 ~ T-3 周（筹备启动、视觉打样与招募）</strong>
+<ul class="guide-list nested-list">
+<li><strong>活动前 1 个月以上</strong>正式进入全模块筹备，下载官方物料包与计分单模板。
+</li>
+<li>开放报名并统一使用<strong>亚洲组委会标准 Excel 队员信息模板</strong>（严禁修改表头格式或合并单元格，否则无法生成官方证书），报名截止日比实际封版提前 1 周缓冲。
+</li>
+<li><strong>收款账号核对红线</strong>：对外通知发布前，必须核对表单在线收款主体与对公银行账户主体完全一致。
+</li>
+<li>主视觉设计与大货卡纸<strong>必须打实物小样</strong>，避免屏幕色差导致背景板过暗或文字发糊。
+</li>
+</ul>
+</li>
+<li><strong>T-2 周（官方 10 个工作日封版红线、核账与布场会签）</strong>
+<ul class="guide-list nested-list">
+<li><strong>硬性提报红线：活动前 10 个工作日</strong>必须向亚洲组委会系统提交最终队员信息表并完成缴费（晚于 10 个工作日将无法保障奖牌邮寄与现场支持！）。
+</li>
+<li>报名截止当日立即发起财务核账，揪出“已打款未填系统”或“填系统未打款”的机构；同时完成<strong>全员年龄核对</strong>（防超龄临时改项）与单人异常报名拦截。
+</li>
+<li>确定总控数据唯一数据源（如微盘总控表），据此生成 CAD/3D 布场图，并与<strong>学术、秩序、布场、仪式</strong>四方会签。
+</li>
+</ul>
+</li>
+<li><strong>T-1 周 ~ T-3 天（备料、培训与打样验收）</strong>
+<ul class="guide-list nested-list">
+<li><strong>学术物料提前 5 天准备齐套</strong>，切忌拖到临近手忙脚乱遗漏道具。
+</li>
+<li>题目多轮交叉校对（严防规则文字与示意图冲突、或误贴旧场次代码），并用黑白打印机实测 1 拼 4 / 1 拼 3 清晰度。
+</li>
+<li>召开分模块线上培训（注：免费会议有 40 分钟时长限制，务必使用付费账号或将“组织流程”与“规则判例”拆成两场独立培训）。
+</li>
+</ul>
+</li>
+<li><strong>T-2 ~ T-1 天（领队会、预组装与进场搭建）</strong>
+<ul class="guide-list nested-list">
+<li>召开线上领队会，同步<strong>布场图（标红异常号段）</strong>、一次性入场凭证规则、家长隔离与接送口、停车路线。
+</li>
+<li>后台完成“奖牌拆塑料袋竖装入盒”“胸牌提前扣好挂绳”“多场次场地标签透明胶连串”“50 人以上机构按校区预分装”。
+</li>
+<li>T-1 进场布场并逐项走完《30 项现场检查清单》。
+</li>
+</ul>
+</li>
+<li><strong>T+1 ~ T+14 天（收尾结算与复盘闭环）</strong>
+<ul class="guide-list nested-list">
+<li>全部纸质计分单与核心设备由自有人员押运回库；补寄未领奖牌/证书；两周内完成全员报销、返佣核对与经验教训复盘归档。
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="32活动预算科目与成本控制参考">3.2 活动预算科目与成本控制参考</h3>
+<p>结合 JBC 历次活动采购与执行实战，活动支出主要分为 <strong>7 大刚性科目</strong>（绿色标记项在城市站可优先通过合作学校/赞助商借用或置换以压低成本）：</p>
+<div class="table-wrap"><table><thead><tr><th>预算大类</th><th>核心明细项</th><th>成本控制与实战省钱建议</th></tr></thead><tbody><tr><td><strong>1. 场馆与硬装搭建</strong></td><td>场地租赁、舞台/背景板/大屏、铁马、一米线、地毯/地面保护、电箱接电、安保与保洁（水立方级约配 4 名保洁）</td><td>与合作学校共建体育馆可大幅降本；外围指示牌用木质立屏防风倒；避免在地图区铺不平整地胶。</td></tr><tr><td><strong>2. 学术图纸与道具</strong></td><td>挑战图纸、硬底板、空易拉罐、飞叠杯、乒乓球、EVA 方块、纸盒、<strong>大屏厨房计时器</strong>、板夹、裁判立式纸袋</td><td>图纸全程<strong>卷着运输</strong>防折痕可多站复用；裁判标记/场地牌定版进<strong>基础物料</strong>多年复用；空易拉罐让厂家<strong>封好盖发货</strong>省人工。</td></tr><tr><td><strong>3. 荣誉与激励物料</strong></td><td>奖牌、金奖奖杯与贴纸、低龄胸章、双档勇士徽章、证书、领队/机构授牌</td><td>依据历年实际获奖率（见附录 D）动态采购，避免过度冗余；海外场采用<strong>背面彩绘扁平亚克力奖杯</strong>降运费与海关风险。</td></tr><tr><td><strong>4. 人员识别与伴手礼</strong></td><td>学生白马甲、红/绿/黄志愿者马甲（各多备 20 件）、胸牌挂绳、印号号码布、帆布包、帽子</td><td>周边文创定价建议控制在 <strong>50 元以内</strong>以提升现场转化；国际场可增设成人尺码 T 恤满足教练需求。</td></tr><tr><td><strong>5. 餐水与交通住宿</strong></td><td>裁判长专家费与差旅、志愿者餐票/补贴、矿泉水（1–2 瓶/人）、急救与办公耗材</td><td>自助午餐按<strong>实际人数的 90% 报保底数</strong>，超出另结防浪费；冬季午餐热量消耗大，宜选分量足的热食/双汉堡套餐；外籍专家费用采取“全包住宿”或“含宿专家费”二选一，避免先垫后扣。</td></tr><tr><td><strong>6. 音视频与摄影品宣</strong></td><td>音响租赁（场馆自带麦易断频，建议单租）、图片直播（喔图）与视频剪辑、道旗/地贴/展架</td><td>找本地赞助商（如车企、银行、科技品牌）换取冠名或摊位置换；图片直播按级别建子相册提升机构招生素材复用率。</td></tr><tr><td><strong>7. 应急预备金</strong></td><td>约占总预算 <strong>8%–10%</strong></td><td>应对临时补印任务单、紧急补买道具、雨天雨具或临时增配安保/搬运人手。</td></tr></tbody></table></div>
+</section>
+<section class="chapter-sec" data-sec="第四章看场评估场馆总平面与安全底线" data-title="第四章：看场评估、场馆总平面与安全底线">
+<div class="ch-kicker">第四章</div>
+<h2 id="第四章看场评估场馆总平面与安全底线">看场评估、场馆总平面与安全底线</h2>
+<h3 id="41看场踩点12维度未确认全不签合同">4.1 看场踩点 12 维度（未确认全不签合同）</h3>
+<p>依据《机器人看场要求》与历次杭州、广州、北京、佛山、东莞看场实录，看场人员必须携带卷尺与手机（拍全景视频 + 逐点位照片），核实以下 12 项关键信息：</p>
+<ol class="guide-olist">
+<li><strong>真实可用净面积</strong>：逐一标注固定观众席、不可移动篮球架、柱子、消防栓、不平整地胶及杂物占地区域，索要精准 <strong>CAD 平面图</strong>。
+</li>
+<li><strong>地面材质与保护要求</strong>：体育馆木地板是否要求铺地毯/木板保护（尤其舞台下方、铁马接触点）；<strong>严禁在挑战地图区铺设起皱不平整的地胶</strong>。
+</li>
+<li><strong>电源与网络信号</strong>：墙插位置与可用性、能否提供 380V 电源、柱子背面隐藏插座、Wi-Fi 抑制器（如有无线控制或成统局域网，须提前通知场馆 IT 关闭 Wi-Fi 压制并预留现场 IT 联系人）及手机 5G 信号强度。
+</li>
+<li><strong>功能房间配套</strong>：是否具备独立的<strong>学术物料仓库</strong>、<strong>志愿者存包与休息室</strong>、<strong>裁判长午间碰头会议室</strong>、<strong>成绩统计连片区</strong>与<strong>家长等候区</strong>。
+</li>
+<li><strong>卸货与进撤场通道</strong>：货车停靠点、进货门尺寸、货梯载重与位置、上二层步梯搬运路线（若无电梯，秩序组需专门增配男生搬运志愿者）。
+</li>
+<li><strong>场内与场外卫生间</strong>：位置、坑位数量、通往卫生间的无障碍通道宽度、是否有<strong>场外卫生间</strong>（供开场前场外集结的队伍与家长使用）及卫生纸补给机制。
+</li>
+<li><strong>硬件设施核验</strong>：自带大屏尺寸/分辨率与起算高度（从地面还是舞台起）、音响/无线麦抗干扰情况（信号差务必单租）、灯光均匀度与可调性。
+</li>
+<li><strong>出入口与停车场</strong>：人车分流路线、大巴停放位、地下车库收费与清晰引导路径（佛山站复盘：大量家长现场询问如何停车，必须提前拍入场短视频）。
+</li>
+<li><strong>雨天应急集合预案（东莞站复盘）</strong>：场外集合点是否有遮雨廊棚？若遇暴雨且无遮雨区，须提前与场馆约定“快速提前放行入场”机制。
+</li>
+<li><strong>消防报备与安全上限</strong>：确认场馆消防核定人数、安全出口畅通要求、安保与保洁人数及打扫范围。
+</li>
+<li><strong>饮水与用餐政策</strong>：场馆是否允许带餐入内、指定用餐区位置、是否有热水/饮水机（2026 北京站曾遇楼层无饮水点，须提前核实并备足矿泉水）。
+</li>
+<li><strong>周边生态配套</strong>：步行 10 分钟内酒店、餐饮、便利店与最近地铁站路线，写入《领队指南》。
+</li>
+</ol>
+<h3 id="42典型jbc场馆前场公共四层递进分龄标准总平面图">4.2 典型 JBC 场馆“前场公共 + 四层递进分龄”标准总平面图</h3>
+<p>与传统竖向并列切分不同，JBC 历次大型及标准城市站（以 <strong>2026 北京开放挑战站</strong> 为典型样板）最成熟的空间范式是 <strong>“前场公共与仪式带 + 横向铁马维修防线 + 自前向后四层分龄横排 + 中央主通道贯通”</strong>：</p>
+<figure class="diagram"><img src="./assets/04-venue-floorplan.png" alt="典型 JBC 场馆“前场公共 + 四层递进分龄”标准布场平面图" loading="lazy"><figcaption>典型 JBC 场馆“前场公共 + 四层递进分龄”标准布场平面图</figcaption></figure>
+<figure class="diagram"><img src="./assets/12-jbc-spectator-venue-guide.png" alt="JBC 场馆立体鸟瞰导览——选手与领队一页图示范模板" loading="lazy"><figcaption>JBC 场馆立体鸟瞰导览——选手与领队一页图示范模板</figcaption></figure>
+<figure class="diagram"><img src="./assets/photos/photo-04-real-floorplans.png" alt="真实场馆 2D 平面布场图与 3D 空间建模参考" loading="lazy"><figcaption>真实场馆 2D 平面布场图与 3D 空间建模参考</figcaption></figure>
+<h4 id="八条建筑级动线设计黄金法则">八条建筑级动线设计黄金法则</h4>
+<ol class="guide-olist">
+<li><strong>前场公共带与铁马维修带前置隔离</strong>：舞台居中、颁奖区居左上（配 L 形蓝色候场隔离通道）、出入口/领队休息区/服务台与医疗处居右上；<strong>所有公共与领队活动严格限定在蓝色横向铁马之前</strong>，紧贴铁马内侧横贯左右两段<strong>橙色维修区</strong>（分 A/B、C/D 标识），既方便内场队员快速维修，又绝不堵塞最外层进出大门。
+</li>
+<li><strong>挑战区自前向后按“由低龄到高阶”四层横排，中央主通道一分为二</strong>：
+<ul class="guide-list nested-list">
+<li><strong>第一层（前排）—— 启蒙大区（左 QA / 右 QB+QC）</strong>：低龄孩子进出与上台领奖路线最短；后方以<strong>紫色矮墙</strong>与探索区清晰隔断。
+</li>
+<li><strong>第二层（中前）—— 探索大区（左 TB / 右 TA）</strong>：紧接第一条<strong>绿色横向充电带</strong>。
+</li>
+<li><strong>第三层（中后）—— 入门大区（左 RA / 右 RB）</strong>：被上下两条<strong>绿色横向充电带</strong>夹护，全自主首级就近取电零飞线。
+</li>
+<li><strong>第四层（后排）—— 新秀 / 进阶 / 高手大区（X / J / G）</strong>：离舞台喧嚣最远、环境最安静，最利于全自主编程长时调试；后排角落预留机动空位（国际大会则扩展 PRE / 飞行 / 国际专区），并就近打通<strong>学生卫生间</strong>直达通道。
+</li>
+</ul>
+</li>
+<li><strong>中央主通道贯通全馆</strong>：左右两翼之间留足宽敞中央主通道，可就近设置学术补料桌方便各分区换图与补道具；布场图务必标出中线基准以便现场快速对称定位。
+</li>
+<li><strong>独立连片成统区</strong>：严禁把成绩统计拆散到各个场馆角落（2026 北京国际大会 Day1 惨痛教训）！成统区应集中设在一侧独立连片区，紧邻学术物料室并配强电与盖线板。
+</li>
+<li><strong>工作人员专用快速通道</strong>：沿场馆一侧边缘划出避开队员与家长人流的专用通道，入口挂大号 <code>工作人员专用通道，访客禁止通行</code> 标牌，供裁判串场、成统送单与物资补给秒通。
+</li>
+<li><strong>凹字形检录出入口 + 双层隔离</strong>：入口处内层用<strong>铁马硬隔离</strong>（绝不用轻飘矮墙替代硬隔离，且超长隔离必须预留应急通道口），外层加<strong>一米线蛇形缓冲</strong>，彻底杜绝家长堵门与人员倒灌。
+</li>
+<li><strong>综合服务台作为标配，且避让消防栓 ≥ 2 米</strong>：提前核对桁架内径与桌子尺寸匹配；配<strong>专用广播话筒</strong>处理寻人与失物招领（不再跑去抢维修区话筒）；同馆两个外观相同的服务台必须区分标 <code>1号/2号</code> 或 <code>南/北</code>。
+</li>
+<li><strong>国际队伍集中管理专区</strong>（涉外/港澳场次）：将英文签到、驻点翻译、双语物料、答疑与机动空位打包在同一连片管理单元，杜绝翻译全场奔波与信息失真。
+</li>
+</ol>
+<h3 id="43安全红线与应急预案">4.3 安全红线与应急预案</h3>
+<ul class="guide-list">
+<li><strong>地面零绊倒检查</strong>：搭建结束后全员弯腰巡场，清理施工遗留的<strong>刀片、钉子、扎带尖头</strong>；所有地毯接缝与电线全部用宽胶带粘牢或覆过线盖板；确认消防通道与安全出口无任何背景板、道旗或推车遮挡。
+</li>
+<li><strong>离场监护铁律</strong>：<strong>严禁任何学生独自离开活动场馆！</strong> 所有离场学生必须由对应机构领队清点带出；家长在场外指定接送点经领队交接，严禁家长绕过领队直接带走孩子引发走失恐慌。
+</li>
+<li><strong>走失儿童应急机制</strong>：报到时强制留存每支队伍领队/随行成人的实时手机号，并在队员号码布预留领队姓名与电话手写栏；一旦发现落单儿童，立即护送至综合服务台，由专人用专用话筒播报并直拨领队电话，同时通知所有出入口秩序员加强核验。
+</li>
+<li><strong>医疗与保险</strong>：大型活动配置现场医护/EMT 与急救箱；提前核实场馆公众责任险或单独投保活动意外险。
+</li>
+</ul>
+<figure class="diagram"><img src="./assets/photos/photo-05-venue-safety-real.png" alt="场馆用电安全、通道过线盖板与超大型硬隔离规范实拍" loading="lazy"><figcaption>场馆用电安全、通道过线盖板与超大型硬隔离规范实拍</figcaption></figure>
+</section>
+<section class="chapter-sec" data-sec="第五章学术布场核心标准十字站位编号与预组装" data-title="第五章：学术布场核心标准——十字站位、编号与预组装">
+<div class="ch-kicker">第五章</div>
+<h2 id="第五章学术布场核心标准十字站位编号与预组装">学术布场核心标准——十字站位、编号与预组装</h2>
+<p>学术布场直接决定活动日 80% 的现场秩序与执裁效率。JBC 经过数十场迭代，已沉淀出一套标准化的 <strong>“十字站位”最小执裁单元</strong> 与 <strong>“后台预组装”极速贴标法</strong>。</p>
+<figure class="diagram"><img src="./assets/05-cross-station-unit.png" alt="JBC“十字站位”最小执裁单元与场地/裁判编号规范" loading="lazy"><figcaption>JBC“十字站位”最小执裁单元与场地/裁判编号规范</figcaption></figure>
+<figure class="diagram"><img src="./assets/photos/photo-06-cross-station-real.png" alt="“十字站位”最小执裁单元与体育馆网格化铺设实景" loading="lazy"><figcaption>“十字站位”最小执裁单元与体育馆网格化铺设实景</figcaption></figure>
+<h3 id="51标准布场组件规格与图纸材质选择">5.1 标准布场组件规格与图纸材质选择</h3>
+<p>使用 Shapr3D（可导入标准组件包）或 ITCCC 学术布场图工具（<code>bbxueshubuchangtu.itccc.app</code>）绘图时，遵循以下物理尺寸基准：</p>
+<div class="table-wrap"><table><thead><tr><th>标准组件</th><th>规格尺寸</th><th>实战选材与防坑要点</th></tr></thead><tbody><tr><td><strong>IBM 折叠工作桌</strong></td><td><code>1.8m × 0.45m</code>（或 <code>1.2m × 0.45m</code>）</td><td>拼接 2.4m 桌面时上方加放 <code>1.2m × 2.4m</code> 平整板找平并铺桌布围裙；每个分区至少留 1 张工作桌给分区裁判长。</td></tr><tr><td><strong>JBC 标准任务图纸</strong></td><td><code>1.2m × 0.6m</code></td><td>图纸外沿留足白边防过夜卷翘；<strong>固定须用 ≥ 5cm 宽无痕纸胶带</strong>（窄胶带极易脱落）；<strong>发货与收场必须卷着运输</strong>避免折痕。</td></tr><tr><td><strong>带硬底板标准场地</strong></td><td><code>1.8m × 1.2m</code></td><td>当场馆地面潮湿（如刚做防火测试）、铺长绒地毯或凹凸不平时，优先选用硬底板或整张刀刮布；高手级采用带底板版更省空间。</td></tr><tr><td><strong>裁判立式纸袋</strong></td><td>可自立牛皮纸/卡纸袋</td><td><strong>严禁使用软塌无纺布袋</strong>（无法站立定位且易翻倒）；袋子两侧贴双面大号裁判编号，活动后可作为纪念品赠予裁判。</td></tr><tr><td><strong>安全隔离设施</strong></td><td>铁马 + 一米线 + 管状立柱</td><td>导视优先选用<strong>高挑醒目的长条管状立柱</strong>替代不易远望的三角柱；外围立屏用重型木质底座防风吹倾倒。</td></tr></tbody></table></div>
+<h3 id="52十字站位排布逻辑与6条编号铁律">5.2 “十字站位”排布逻辑与 6 条编号铁律</h3>
+<ol class="guide-olist">
+<li><strong>十字站位顺序固定</strong>：1 名裁判居中坐带编号矮凳，左右两侧各 2 块场地共 4 支队伍，按 <strong>上左（队1）→ 下左（队2）→ 上右（队3）→ 下右（队4）</strong> 顺序对应计分单第 1–4 栏。
+</li>
+<li><strong>分区内“列优先”连续编号</strong>：最左一列自上而下连续编号，再进入下一列——保证同一纵列号码完全连续，方便在列首立一块“列指引牌”，孩子与领队 10 秒找到位置。
+</li>
+<li><strong>场地编号 ≠ 志愿者编号（最高频错误）</strong>：在培训与计分单表头加粗警示——若机动志愿者临时顶替 12 号裁判执裁，计分单上必须填写 <strong>场地/裁判点位编号 <code>12</code></strong>，绝不能填自己报名表上的志愿者序号。
+</li>
+<li><strong>官方标准队伍编码规则</strong>：城市站统一采用 <strong><code>城市首字母缩写 + 级别代号 + 3位流水号</code></strong>（如 <code>BJ-QA-001</code>），其中官方级别代号为：启蒙 A/B/C（<code>QA</code>/<code>QB</code>/<code>QC</code>）、探索 A/B（<code>TA</code>/<code>TB</code>）、入门 A/B（<code>RA</code>/<code>RB</code>）、新秀（<code>X</code>）、进阶（<code>J</code>）、高手（<code>G</code>）。多场次复用场地时，可在流水号首位叠加场次数字（如 <code>RB1012</code> 代表第 1 场 012 号）使队伍号直接绑定场地号；涉外/国际场次用直观英文词替代拼音缩写（如用 <code>Starter</code> 替代过长的 <code>Enlightenment</code>）。
+</li>
+<li><strong>场地编号贴远端，远离启动区</strong>：深圳站一线实测证明，编号贴在启动区边缘会被孩子跪坐调试机器人时反复蹭掉，<strong>一律改贴在场地远端外沿</strong>。
+</li>
+<li><strong>后台“多场次标签串”预组装 + 带轮矮凳</strong>：多场次复用同一块场地时，后台先按“同一场地、第 1/2/3 场”用透明胶把多张队伍贴连成一串，背面写好场地编号；现场贴标人员坐<strong>带轮矮凳</strong>滑行作业，一次定位贴完多场次，腰不酸、不漏贴、提速 70%。
+</li>
+</ol>
+<figure class="diagram"><img src="./assets/photos/photo-07-labeling-hacks-real.png" alt="一线布场提效神技 vs. 启动区贴标避坑对照实拍" loading="lazy"><figcaption>一线布场提效神技 vs. 启动区贴标避坑对照实拍</figcaption></figure>
+<div class="callout callout-important"><div class="callout-title">📌 关键红线</div><div class="callout-body"><strong>发图防迷路红线（2026 深圳站复盘）</strong>：每当出现跨区借位或异常号段（例如新秀级 1001–1003 紧接在高手区末尾），<strong>必须在活动前把布场图发给所有领队，并在图上用红框单独标出异常号段</strong>，防止领队找不到队伍带不出去。</div></div>
+</section>
+<section class="chapter-sec" data-sec="第六章学术布场图标准模板深度拆解脱敏可复用" data-title="第六章：学术布场图标准模板深度拆解（脱敏可复用）">
+<div class="ch-kicker">第六章</div>
+<h2 id="第六章学术布场图标准模板深度拆解脱敏可复用">学术布场图标准模板深度拆解（脱敏可复用）</h2>
+<p>在 JBC 活动组织中，<strong>“学术布场图 Excel”绝不是一张单纯的示意图，而是串联布场施工、裁判分配、领队寻位、成统分桶与现场应急调度的核心中枢文档</strong>。本章基于 2026 北京开放挑战站真实执行母版完成彻底脱敏（真实裁判姓名已替换为 <code>裁判员01</code>–<code>裁判员73</code>，城市前缀统一为 <code>CITY-</code>），为你提供可直接另存复用的标准模板与逐项拆解。</p>
+<blockquote>📎 <strong>配套脱敏模板下载/打开</strong>：<a href="./templates/JBC学术布场图标准模板（脱敏版）.xlsx" download>JBC学术布场图标准模板（脱敏版）.xlsx</a>（保留完整三表结构、合并单元格、颜色规范与异常高亮示范，可直接导入 <code>bbxueshubuchangtu.itccc.app</code> 使用）</blockquote>
+<figure class="diagram"><img src="./assets/11-academic-floorplan-anatomy.png" alt="《JBC 学术布场图标准模板》三表联动结构与三种级别排布形态拆解" loading="lazy"><figcaption>《JBC 学术布场图标准模板》三表联动结构与三种级别排布形态拆解</figcaption></figure>
+<h3 id="61三张工作表sheet的协同架构">6.1 三张工作表（Sheet）的协同架构</h3>
+<p>模板严格由 <strong>3 个核心工作表</strong> 构成，缺一不可：</p>
+<h4 id="①sheet3裁判安排唯一主数据源先填此表">① Sheet 3 <code>裁判安排</code>（唯一主数据源，先填此表）</h4>
+<div class="table-wrap"><table><thead><tr><th>裁判编号</th><th>裁判姓名</th><th>级别</th><th>队伍编号-上午（最多 4 列）</th><th>队伍编号-下午（最多 4 列）</th></tr></thead><tbody><tr><td><code>01</code></td><td>裁判员01</td><td>启蒙级A</td><td><code>CITY-QA-001</code> ～ <code>004</code></td><td><code>CITY-QA-101</code> ～ <code>104</code></td></tr><tr><td><code>54</code></td><td>裁判员54</td><td>新秀级</td><td><code>CITY-X-001</code> ～ <code>004</code></td><td><code>CITY-X-101</code> ～ <code>104</code></td></tr></tbody></table></div>
+<ul class="guide-list">
+<li><strong>核心原则</strong>：按分区规划顺序连续编排裁判号（例如 1–6 为启蒙 A、7–9 为启蒙 B、10–18 为启蒙 C、19–30 为探索 A、31–39 为探索 B、40–45 为入门 A、46–53 为入门 B、54–69 为新秀、70–72 为进阶、73 为高手，74 为下午增补机动位）。
+</li>
+<li><strong>多场次不混级铁律</strong>：同一编号裁判上、下午均执裁同一级别，避免跨级别培训混淆与物料频繁大换血。
+</li>
+</ul>
+<h4 id="②sheet1上午与sheet2下午共用同一物理骨架的可视化点位图">② Sheet 1 <code>上午</code> 与 Sheet 2 <code>下午</code>（共用同一物理骨架的可视化点位图）</h4>
+<ul class="guide-list">
+<li><strong>物理场地按“最大场次容量”一次性铺定</strong>：上下午两个 Sheet 的舞台、颁奖区、铁马、维修区、矮墙、充电带、裁判点位格完全不动，仅切换每个场地格中的队伍编号；某半场无队的格子直接留白（如 74 号机动裁判在 <code>上午</code> 空置、<code>下午</code> 启用）。
+</li>
+<li><strong>打印与发群友好</strong>：单页横向 A3 彩印即可覆盖全馆所有点位，既贴在指挥中心与分区立柱，也直接导出图片/PDF 发入领队群。
+</li>
+</ul>
+<h3 id="62三种级别专属排布形态切忌一刀切">6.2 三种级别专属排布形态（切忌一刀切）</h3>
+<p>实战中各级别的场地尺寸与操作方式不同，模板精准区分了 <strong>3 种排布单元形态</strong>：</p>
+<div class="table-wrap"><table><thead><tr><th>排布形态</th><th>适用级别</th><th>单元格结构与执裁逻辑</th><th>空间优势</th></tr></thead><tbody><tr><td><strong>形态 A：2×2 十字站位</strong></td><td>启蒙 A、探索 A/B、入门 A/B、新秀、进阶、高手</td><td>中间列合并 2 行填裁判编号，左右各 2 行放 4 支队伍（上左→下左→上右→下右）。</td><td>裁判原地转身即可覆盖 4 块 1.8m×1.2m 场地，视野最佳。</td></tr><tr><td><strong>形态 B：1×3 横向一字排</strong></td><td><strong>启蒙级 B（QB）</strong></td><td>上行横向并排 3 支队伍，下方整行合并 5 列填裁判编号（如裁判 7/8/9）。</td><td>适配启蒙 B 较宽的长条桌面/操作道，1 裁判横向巡视 3 队不拥挤。</td></tr><tr><td><strong>形态 C：4×1 纵向一列排</strong></td><td><strong>启蒙级 C（QC）</strong></td><td>每列纵排 4 支队伍，底行标裁判编号（如裁判 10–18），列间留 1 窄通道。</td><td>极致节省场馆面积，1 个小区域即可整齐容纳 35–40 支启蒙 C 队伍。</td></tr></tbody></table></div>
+<h3 id="63视觉色块编码与亮黄高亮异常管理机制">6.3 视觉色块编码与“亮黄高亮”异常管理机制</h3>
+<p>模板通过 <strong>7 种固定语义底色</strong> 实现跨岗位零沟通成本读图：</p>
+<ul class="guide-list">
+<li><strong>金黄（<code>#F2BA02</code>）</strong>：颁奖区；<strong>品红（<code>#E54C5E</code>）</strong>：主舞台；<strong>天蓝（<code>#00B0F0</code>）</strong>：铁马硬隔离与颁奖通道；<strong>橙色（<code>#EE822F</code>）</strong>：维修区与服务台/医疗处；<strong>紫色（<code>#7030A0</code>）</strong>：矮墙分隔；<strong>深绿/浅绿（<code>#00B050</code> / <code>#92D050</code>）</strong>：充电区带、出入口与领队休息区；<strong>明黄（<code>#FFFF00</code>）</strong>：学生卫生间方向。
+</li>
+<li><strong>亮黄警示单元格（<code>#FCC102</code>）—— 实战防错神来之笔</strong>：  <br>凡是出现<strong>跨场次调换、临时插队补报、跳号接尾（如 <code>TB-066</code>、<code>RB-065</code>、<code>X-127</code>）或下午临时增补裁判（如 <code>74</code> 号）</strong>，一律在 <code>上午</code>/<code>下午</code> 图中把对应单元格标成亮黄色！领队、裁判长、布场贴标员与成统组扫一眼黄格，立刻锁定全部特殊点位，彻底杜绝“老师找不到插班队伍”的现场事故。
+</li>
+</ul>
+<h3 id="64学术布场图一表五用全流程闭环">6.4 学术布场图“一表五用”全流程闭环</h3>
+<ol class="guide-olist">
+<li><strong>布场施工</strong>：布场公司依据平面骨架铺地、放铁马/矮墙/充电带，并按 <code>上午</code>+<code>下午</code> 两张图预组装多场次标签串一次贴齐。
+</li>
+<li><strong>裁判与物料分装</strong>：由 <code>裁判安排</code> 表直接派生“裁判执裁任务表”和“裁判立式纸袋物料分装表”，74 个袋子按号对位零差错。
+</li>
+<li><strong>领队提前认位</strong>：活动前 2 天将脱敏后的 <code>上午</code>/<code>下午</code> 图发给领队，重点提醒核对<strong>亮黄异常格</strong>。
+</li>
+<li><strong>成绩统计拆视图</strong>：成统组直接参照布场图的物理分区（如左翼新秀、右翼新秀、进阶、高手）建立分小区录入视图与纸质分桶箱。
+</li>
+<li><strong>一键衔接数字化工具</strong>：把 <code>裁判安排</code> 表直接导入第十一章的 <code>bbxueshubuchangtu.itccc.app</code>，3 分钟自动生成多日大型场次的精准布场 Excel！
+</li>
+</ol>
+</section>
+<section class="chapter-sec" data-sec="第七章六大功能区物料装箱备品冗余与视觉识别" data-title="第七章：六大功能区物料装箱、备品冗余与视觉识别">
+<div class="ch-kicker">第七章</div>
+<h2 id="第七章六大功能区物料装箱备品冗余与视觉识别">六大功能区物料装箱、备品冗余与视觉识别</h2>
+<p>推荐采用 <strong>“按区域装箱法（Area Supply Boxes）”</strong>：所有物料在仓库清点时即按 6 大功能区物理装箱贴单，到达场馆直接运抵对应分区拆箱，彻底杜绝“全场满地找胶带和剪刀”。</p>
+<figure class="diagram"><img src="./assets/06-area-supply-boxes.png" alt="六大功能区标准物料箱与全场人员视觉识别规范" loading="lazy"><figcaption>六大功能区标准物料箱与全场人员视觉识别规范</figcaption></figure>
+<h3 id="71学术与道具分级备品率标准实测数据">7.1 学术与道具分级备品率标准（实测数据）</h3>
+<p>以下冗余比例源自 2026 北京首都国际会展中心等大型场次实测损耗统计，采购与分装时请直接照此执行：</p>
+<div class="table-wrap"><table><thead><tr><th>物料类别</th><th>建议备品冗余率</th><th>一线防坑细节说明</th></tr></thead><tbody><tr><td><strong>板夹、马克笔、白板笔</strong></td><td><strong>+5% ~ 10%</strong></td><td>核查笔帽紧固防干涸；板夹按裁判人数 + 裁判长数配齐。</td></tr><tr><td><strong>大屏厨房计时器、乒乓球、飞叠杯、EVA 方块、纸盒、检录标签</strong></td><td><strong>+10% ~ 20%</strong></td><td><strong>关键细节</strong>：<strong>务必为每位执裁志愿者统一配发大屏三键厨房计时器</strong>（替代传统电子秒表，零培训成本、可立放场地旁让队员随时看到剩余时间且到点自动响铃；<strong>严禁用志愿者个人手机计时</strong>，避免手机没电或来电中断影响活动正常运行）；飞叠杯每摞中常混入 1 个规格略异的杯子，必须提前抽检备份；纸盒高度须严守规则 <code>5cm</code> 基准（曾发生误采 <code>6.5cm</code> 引发争议）。</td></tr><tr><td><strong>空易拉罐、黑色签字笔</strong></td><td><strong>+50%</strong></td><td>易拉罐极易被机器人撞瘪且需兼顾队员留念需求，采购时<strong>书面要求厂家封好空罐盖子发货</strong>，省去现场人工封口；签字笔须同时满足裁判与工作人员消耗。</td></tr><tr><td><strong>各色志愿者马甲 &amp; 空白胸牌</strong></td><td><strong>各色 +20 件 / 胸牌 +15%</strong></td><td>应对临时补位、现场增援及遗失。</td></tr><tr><td><strong>高消耗“小神器”必带清单</strong></td><td>足量常备</td><td><strong>纸巾</strong>（易漏但极高频）、剪刀、双面胶、宽布基胶带、5cm 无痕纸胶带、备用打印纸、大号垃圾袋。</td></tr></tbody></table></div>
+<div class="callout callout-tip"><div class="callout-title">💡 实战建议</div><div class="callout-body"><strong>易拉罐动态配比优化（2026 广州亚洲分会）</strong>：规则任务最多仅用 4 个易拉罐时，不要习惯性按 5 个/袋死板分装。默认按 <strong>4 罐/袋</strong> 分装，将省出的每袋第 5 个罐子汇入分区机动池动态补给，整体采购与搬运压力直降 20%。</div></div>
+<figure class="diagram"><img src="./assets/photos/photo-09-referee-kits-real.png" alt="裁判物料包、双面编号标与透明分装袋标准化实拍" loading="lazy"><figcaption>裁判物料包、双面编号标与透明分装袋标准化实拍</figcaption></figure>
+<figure class="diagram"><img src="./assets/photos/photo-kitchen-timer-tip.png" alt="大屏三键厨房计时器替代传统电子秒表实战推荐" loading="lazy"><figcaption>大屏三键厨房计时器替代传统电子秒表实战推荐</figcaption></figure>
+<h3 id="72物料分装与回收的四不原则">7.2 物料分装与回收的“四不原则”</h3>
+<ol class="guide-olist">
+<li><strong>大机构不让现场拆装</strong>：人数超过 50 人的机构，提前核实是否含多个分校，后台直接按校区打好分装蓝袋并贴明细标签（正面印队名/级别、背面印队员姓名），避免几十名领队堵在报到处翻箱倒柜。
+</li>
+<li><strong>奖牌胸牌不等现场拆</strong>：奖牌塑料袋逐个拆封、胸牌扣挂绳极其耗时，<strong>务必在 T-1 晚间提前全部拆袋竖装入盒、扣好挂绳</strong>。
+</li>
+<li><strong>图纸与大货不凭眼睛估</strong>：收到印刷厂纸箱必须<strong>开箱实测图纸尺寸</strong>（曼谷站曾遇启蒙 C 图纸整体印小，因未拆盒直至布场才发现）；每箱物料交接须由对应模块负责人到场逐箱点数签收。
+</li>
+<li><strong>核心物料与计分单不交小时工外运</strong>：2025 北京站曾因委托小时工将剩余物资运回仓库，导致全部原始纸质计分单被误当垃圾丢弃，给仲裁造成极大被动。<strong>一切计分单、电脑、奖牌与昂贵器材必须由自有工作人员押运清点回库！</strong>
+</li>
+</ol>
+<figure class="diagram"><img src="./assets/photos/photo-10-visual-id-real.png" alt="清晰号码布、高亮领队挂绳与机构分装蓝色提袋实拍" loading="lazy"><figcaption>清晰号码布、高亮领队挂绳与机构分装蓝色提袋实拍</figcaption></figure>
+</section>
+<section class="chapter-sec" data-sec="第八章活动日节奏控制执裁管理与领队沟通" data-title="第八章：活动日节奏控制、执裁管理与领队沟通">
+<div class="ch-kicker">第八章</div>
+<h2 id="第八章活动日节奏控制执裁管理与领队沟通">活动日节奏控制、执裁管理与领队沟通</h2>
+<figure class="diagram"><img src="./assets/07-event-day-schedule.png" alt="三种典型活动日时间轴、任务发布四步序与倒计时播报节奏" loading="lazy"><figcaption>三种典型活动日时间轴、任务发布四步序与倒计时播报节奏</figcaption></figure>
+<figure class="diagram"><img src="./assets/13-jbc-ops-flow-birdseye.png" alt="JBC 活动日后台运营、物料补给与成统闭环立体鸟瞰图" loading="lazy"><figcaption>JBC 活动日后台运营、物料补给与成统闭环立体鸟瞰图</figcaption></figure>
+<h3 id="81领队沟通与领队须知包清单">8.1 领队沟通与《领队须知包》清单</h3>
+<p>对初次带队的教练与领队应保持极大耐心——他们往往比孩子更紧张。请在活动前 1 周及 T-2 线上领队会上，通过统一链接或微信群推送以下完整《领队须知包》：</p>
+<ul class="guide-list">
+<li class="task-item"><label><input type="checkbox"> <span><strong>精准日程与场次查询链接</strong>：明确上午/下午分场归属与队伍编号查询入口（如 <code>bb-team-finder.itccc.app</code>）。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>场馆交通、停车与入场短视频</strong>：地铁出口、地库入口、卸货点、雨天集合方案、场外卫生间位置。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>布场分区图与异常号段标注</strong>：让领队提前一眼看清自己队伍所在分区及进退场门号。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>入场凭证与家长观摩规则</strong>：明确是否为一次性打孔证件（出馆不可复入）、家长是否禁入内场、家长观摩层开放时间（如上午 10:15 后 / 下午 14:15 后）及喔图图片直播二维码。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>自带装备与安全提醒</strong>：笔记本电脑、满电备用电池与充电器、机器人器材箱（标好机构与队号）、散件入场拆散要求（探索级）。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>违规红线声明</strong>：严禁领队或家长在隔离栏外向场内队员喊话指导或招手示意，违者将按规则判罚。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>活动后链路二维码</strong>：证书邮寄地址收集表、成绩查询入口、仲裁通道与活动满意度反馈表。</span></label>
+</li>
+</ul>
+<h3 id="82裁判长发布任务四步铁律与现场标准播报话术">8.2 裁判长“发布任务四步铁律”与现场标准播报话术</h3>
+<p>2026 深圳站与多场国内站实测均证明：发布任务时的口令顺序若颠倒，极易引发领队滞留场内偷看题目或孩子还没听清获奖标准就埋头猛冲。请务必将以下 <strong>4 步铁律</strong> 印在裁判长与主持人手卡第一页：</p>
+<ol class="guide-olist">
+<li><strong>第一步：先讲清各级别获奖与奖章门槛</strong>（完成几题拿什么奖、不设获奖名额上限）。
+</li>
+<li><strong>第二步：宣布全部领队退场</strong>（由秩序志愿者确认最后一名领队离开挑战区隔离带）。
+</li>
+<li><strong>第三步：裁判向队伍下发任务单并讲解</strong>（<strong>关键动作</strong>：讲解完后，让队员用自己的话复述一遍打算怎么做，避免埋头做了半小时才发现理解错题意！）。
+</li>
+<li><strong>第四步：全场统一开始计时</strong>（同步开启大屏 <code>jbc-timer.itccc.app</code>，并在剩余 <strong>60 分钟 / 30 分钟 / 15 分钟 / 5 分钟</strong> 准时播报提醒）。
+</li>
+</ol>
+<h4 id="实战校验版现场标准播报话术可直接印制上台手卡">实战校验版现场标准播报话术（可直接印制上台手卡）</h4>
+<blockquote><strong>① 任务发布开场（标准口播稿）</strong><br>“各位小挑战者们，最激动人心的时刻到了！在发放任务单之前，请先听清本场荣誉标准：JBC 最大的特色是<strong>不限制各奖项名额</strong>，只要大家齐心协力达到目标，人人都能站上荣耀领奖台！[按本场级别宣读完成标准]。现在，请各位领队老师挥手告别，有序退至场外领队休息区……感谢各位领队配合！接下来，请全体裁判员向对应队伍发放任务单并详细讲解要求；听完讲解后请队员向裁判复述确认，如有疑问立刻举手。倒计时准备——3、2、1，正式挑战开始！”</blockquote>
+<blockquote><strong>② 领队与家长秩序提醒（场间插播稿）</strong><br>“请现场各位领队老师注意：如队员需要联系您，请前往入口处指定对接点会合。挑战期间请勿在隔离栏外向场内学生喊话指导，或招手将学生叫至场边提示，此类行为将违反活动规则并影响队伍成绩，感谢各位老师与家长的配合！”</blockquote>
+<blockquote><strong>③ 挑战结束与收单提醒（尾声口播稿）</strong><br>“各位裁判员请注意：当您负责的队伍全部完成任务或倒计时结束后，请协助整理周边散落的纸张与易拉罐道具，仔细核对计分单上的场地编号、裁判编号与奖等勾选项，确认无误后将计分单交至成绩统计前置桌，感谢大家的辛苦付出！”</blockquote>
+<h3 id="83裁判员单轮执裁8步标准流程与现场执裁7条守则">8.3 裁判员单轮执裁 8 步标准流程与现场执裁 7 条守则</h3>
+<p>依据《Botball开放挑战裁判员执裁流程》标准，每一位一线裁判员对单支队伍执行正式挑战时，须严格按以下 <strong>8 步动作与标准话术</strong> 操作：</p>
+<ol class="guide-olist">
+<li><strong>三号核验收单</strong>：核对队员号码布、记分单与机器人上的编号完全一致后，收取记分单。
+</li>
+<li><strong>示意驱动轮</strong>：请队员指明机器人的驱动轮位置（启蒙级改为按要求将底座摆放在起始区）。
+</li>
+<li><strong>确认初始布置</strong>：完成场地道具初始摆放（可由队员摆放，裁判逐项确认）。
+</li>
+<li><strong>启动区边界核查</strong>：确认机器人完全位于启动区内、无任何越界部位，并提示周围队员退后避免干扰。
+</li>
+<li><strong>下达开始口令并计时</strong>：将配发的大屏厨房计时器立放于场地旁（队员可随时查看剩余时间，<strong>严禁用个人手机计时</strong>以防没电中断），按下倒计时并播报：“本次任务计时 5 分钟（启蒙 A 为 10 分钟 / 启蒙 B 为 4 分钟），3、2、1，挑战开始！”
+</li>
+<li><strong>三节点倒数提示</strong>：距结束 <strong>1 分钟</strong>、<strong>30 秒</strong>时清晰口头提醒，最后 <strong>10 秒</strong>齐声倒数（“10、9、8……3、2、1，时间到！”）。
+</li>
+<li><strong>即时鼓励与双方签字</strong>：完成任务后由队员代表与裁判双方核对签字确认；未成功时给予正向鼓励（“很可惜，这次没有成功！还有时间，调整程序和结构，准备一下再来吧，继续加油！”）。
+</li>
+<li><strong>归还单据与复位道具</strong>：归还记分单（或留存归集）并提示队员立即复位场地道具，轮转至下一支队伍。
+</li>
+</ol>
+<figure class="diagram"><img src="./assets/photos/photo-11-onsite-judging-real.png" alt="一线裁判十字点位执裁与场间“双桌交单领单”实拍" loading="lazy"><figcaption>一线裁判十字点位执裁与场间“双桌交单领单”实拍</figcaption></figure>
+<h4 id="现场执裁7条黄金守则与异常处理">现场执裁 7 条黄金守则与异常处理</h4>
+<ol class="guide-olist">
+<li><strong>严格 5 分钟公平轮转，严禁连给某队多次机会</strong>：2026 广州站曾因个别裁判连续给 05 组多次挑战机会，导致 07/08 组苦等被投诉。<strong>务必把“按编号轮流、每队每轮最多 5 分钟，严禁连给多次机会”印在每张任务单底部备注！</strong>（全自主级别在 5 分钟结束瞬间若机器人已出发运行，须等该次运行自然结束）。
+</li>
+<li><strong>只按任务单白纸黑字判，禁止“按惯例加要求”</strong>：2026 深圳站曾出现裁判凭过往印象额外要求“巡逻兵进车库必须停车”，但当场任务描述并无此条。裁判培训必须强调：<strong>一切以当场书面任务单为准，规则未禁止即可为。</strong>
+</li>
+<li><strong>总仲裁是所有特殊处理的唯一审批口</strong>：分区裁判长绝不得私自给某支队伍安排追加挑战或特例豁免，一切特殊情况必须先请示总仲裁并记入总控流水台账。
+</li>
+<li><strong>换图与补料设专人主盯，解放裁判长</strong>：大型场馆中若地图频繁破损，切忌让各区裁判长在群里反复喊人换图导致执裁分心——专设 1–2 名“场务换图机动员”直接对接布场公司，并在中央主通道设学术补料桌就近取用。
+</li>
+<li><strong>任务单与计分单一一对应</strong>：级别再多，也要坚持“1 种任务单对应 1 种计分单”，严禁多级别合用一张混杂单据（否则计算、分类与分发极易出错）。
+</li>
+<li><strong>裁判长午间碰头会制度化</strong>：全日场次务必把午休时间留足（至少 75–90 分钟），提前为裁判长预留固定会议室同步午餐与问题复盘，避免上午遗留判例争议延续到下午。
+</li>
+<li><strong>总控流水台账全量留痕</strong>：一切队伍调组（<strong>调组时原队伍编号保持不变</strong>以便成统检索）、跨场次、未到场、现场补报（统一追加至总控与成统表末尾，放入预留机动空位）必须进入唯一流水台账，严禁只靠微信群零散口头同步。
+</li>
+</ol>
+<div class="callout callout-tip"><div class="callout-title">💡 实战建议</div><div class="callout-body"><strong>裁判志愿者计分单填写标准培训专页（岗前必看）</strong>：<a href="https://jbc-scoring-sheet.itccc.app/" target="_blank" rel="noopener">https://jbc-scoring-sheet.itccc.app/</a><br>内置 <strong>10 页互动横版培训课件 + 9 分钟配音动画培训视频</strong>，涵盖计分单填写 6 条通用铁律、往届高频填错真实图例对比、<strong>A–F 全六类真实计分单逐格蓝字手写示范</strong>（支持点击放大）及奖等贴纸发放与交接闭环，详见第十一章 11.6 节。</div></div>
+</section>
+<section class="chapter-sec" data-sec="第九章成绩统计零错漏闭环与仲裁防线" data-title="第九章：成绩统计“零错漏”闭环与仲裁防线">
+<div class="ch-kicker">第九章</div>
+<h2 id="第九章成绩统计零错漏闭环与仲裁防线">成绩统计“零错漏”闭环与仲裁防线</h2>
+<div class="callout callout-caution"><div class="callout-title">⚠️ 高危警示</div><div class="callout-body"><strong>来自 2026 北京国际大会的头号警示</strong>：在 2025 与 2026 两届国际大会的仲裁统计中，<strong>“成绩录入/记录错误（S 类）”分别占比 68.3%（86/126）与 53.1%（128/241）</strong>，高居所有现场问题第一名！根因从来不是志愿者手速慢，而是“多轮压单集中交、跨区管理真空、缺乏分桶排序与录入复核混为一体”。</div></div>
+<figure class="diagram"><img src="./assets/08-scoring-pipeline.png" alt="成绩统计“零积压·零错漏”五步闭环与发布前六条硬性铁律" loading="lazy"><figcaption>成绩统计“零积压·零错漏”五步闭环与发布前六条硬性铁律</figcaption></figure>
+<h3 id="91双轨制适配按活动规模选择最合适的统分模式">9.1 双轨制适配：按活动规模选择最合适的统分模式</h3>
+<div class="table-wrap"><table><thead><tr><th>适用场景</th><th>推荐统分方案</th><th>核心流程要点</th></tr></thead><tbody><tr><td><strong>轻量城市站 / 半日开放挑战（≤150 队）</strong></td><td><strong>手机快录 + 纸单分桶留底</strong></td><td>裁判完题让队员签字 → 裁判长用 <code>jbc-chengjitongji.itccc.app</code> 手机快速录入（同时备离线公式校验 Excel 表）→ 纸单按 10–20 份动态分桶归档备查；第二场交单顺领下场任务单。</td></tr><tr><td><strong>千人亚洲分会 / 多日国际大会（500–3,000+ 人）</strong></td><td><strong>独立成统中心五步闭环</strong></td><td>严格执行下方“分批交单初检→带框数字核对→半天小循环动态分桶→双人录入独立复核→仪表盘红黄预警放行”。</td></tr></tbody></table></div>
+<h3 id="92大型活动五步闭环标准作业程序sop">9.2 大型活动五步闭环标准作业程序（SOP）</h3>
+<ol class="guide-olist">
+<li><strong>第一步：分批交单与前置桌 4 项初检</strong>
+<ul class="guide-list nested-list">
+<li>严禁新秀/进阶/高手区在全部轮次结束后一次性交来海量单据；裁判长助理须分批定时收单，屡次压单记入考核。
+</li>
+<li>成统区前方设<strong>前置收单桌</strong>，收单员对照 <a href="https://jbc-scoring-sheet.itccc.app/" target="_blank" rel="noopener">jbc-scoring-sheet.itccc.app</a> 统一口径先核 4 项基础信息：<strong>表头四要素（日期/上下午/具体级别/纯数字裁判号，不加 <code>J</code>）、队伍编号由小到大顺排、修改处单横线划改+裁判简签、队员代表亲笔签字与奖等勾选</strong>。
+</li>
+<li><strong>三类特殊状态强制标注</strong>：① 未完成或主动弃权必须写入数字 <strong><code>0</code></strong>（严禁留空！留空会被系统误判为“挑战中”）；② 队伍缺勤也要提交一张标注 <strong><code>-1</code></strong> 的空单；③ 两队合并或拆分时，两张单据均须互注合并关系。
+</li>
+</ul>
+</li>
+<li><strong>第二步：带框数字快速核对与定向催收</strong>
+<ul class="guide-list nested-list">
+<li>前置桌按日/场次打印《带框数字快速核对表》（<code><span class="chk-box">☐</span> 01  <span class="chk-box">☐</span> 02 ...</code>），收齐打 <code>☑</code>，缺单/缺页立即画 <code>◯</code> 并由<strong>裁判长助理负责定向催收</strong>（成统录入员固守机位绝不离岗找单）。
+</li>
+<li>核对完毕的单据按场次与号段流转至分桶区，确保缺单追踪全过程责任到人。
+</li>
+</ul>
+</li>
+<li><strong>第三步：半天小循环 + 10–20 队动态分桶</strong>
+<ul class="guide-list nested-list">
+<li>上午与下午成绩单<strong>绝对不可混放</strong>！上午单独装袋、单独排序、单独录入复核并袋外签字闭环后，再开启下午袋。
+</li>
+<li>使用快劳夹或分桶纸箱按号段粗分桶（如 <code>1–20 / 21–40 / 41–60</code>），大组别按物理小区拆系统视图（如新秀 1~5），禁止把几百支队扔进同一个公池让多人互相切表打架。
+</li>
+<li>收集端系统视图<strong>新增数据排在末尾（禁止最新置顶导致频繁跳行）</strong>，且保留“未到场”记录可见以便误点恢复。
+</li>
+</ul>
+</li>
+<li><strong>第四步：双人唱录与组间独立交叉复核</strong>
+<ul class="guide-list nested-list">
+<li>录入采用 <strong>“1 人唱纸单 + 1 人录屏显”</strong> 搭档法，按小模块逐桶消化。
+</li>
+<li><strong>铁律：录入完成 ≠ 复核完成！</strong> 录入员在点击“已录入”时严禁同时勾选“已复核”；必须由另一组人员拿原始纸单独立交叉复核 0 分项、缺勤标记与任务完成勾选。
+</li>
+</ul>
+</li>
+<li><strong>第五步：仪表盘红黄阈值预警与发布前 6 条铁律</strong>
+<ul class="guide-list nested-list">
+<li>成统核心紧盯仪表盘中的<strong>待录单据张数</strong>（而非队伍数）：积压触发黄线查瓶颈，触发红线（如某区未录 ≥ 50 单）立即从已完工小组调兵增援。
+</li>
+<li><strong>对外发布成绩、喜报、证书前，必须用系统数据逐条核验 6 条硬红线</strong>（严禁听信口头“查完了”）：
+<ul class="guide-list nested-list">
+<li class="task-item"><label><input type="checkbox"> <span>① 仪表盘筛选“挑战中”状态队伍数 = <strong>0</strong></span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span>② 所有未完成/弃权挑战均已补填数字 <strong><code>0</code></strong></span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span>③ 全场缺单与缺勤空单 100% 闭环</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span>④ 纸质单据按场次/组别排序归袋且袋外签字</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span>⑤ 全部模块完成双人独立交叉复核并标记“已复核”</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span>⑥ 证书姓名栏采用<strong>标准黑体</strong>（防止艺术字体字库不全导致生僻字空白/乱码），且全称核对无误</span></label>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<figure class="diagram"><img src="./assets/photos/photo-12-scoring-hub-real.png" alt="独立连片成统工作区、动态分桶纸箱与收单进度监控实拍" loading="lazy"><figcaption>独立连片成统工作区、动态分桶纸箱与收单进度监控实拍</figcaption></figure>
+</section>
+<section class="chapter-sec" data-sec="第十章导视设计仪式颁奖与品宣摄影" data-title="第十章：导视设计、仪式颁奖与品宣摄影">
+<div class="ch-kicker">第十章</div>
+<h2 id="第十章导视设计仪式颁奖与品宣摄影">导视设计、仪式颁奖与品宣摄影</h2>
+<figure class="diagram"><img src="./assets/09-signage-and-ceremony-flow.png" alt="三段式导视标牌规范、手举牌优化与分散/集中颁奖动线" loading="lazy"><figcaption>三段式导视标牌规范、手举牌优化与分散/集中颁奖动线</figcaption></figure>
+<h3 id="101三段式导视编码与视觉设计避坑清单">10.1 三段式导视编码与视觉设计避坑清单</h3>
+<p>大型场馆动辄数十块指示牌，仅靠口头描述“放门口”必然漏摆错摆。全面推行 <strong>三段式标牌编号体系</strong>：</p>
+<div class="formula-box">所属空间大区  -  标牌用途品类  -  流水序号</div>
+<blockquote>示例：<code>主会场-点位指引-03</code>、<code>出入口-禁行警示-02</code>、<code>国际专区-双语服务-01</code></blockquote>
+<p>该编号同步印在<strong>实物牌面预留区、布场点位图、施工验收清单</strong>三处，施工完成后按编号反向盘点，缺一秒查。</p>
+<h4 id="设计制作与现场引导7条硬核规范20252026复盘">设计、制作与现场引导 7 条硬核规范（2025–2026 复盘）</h4>
+<ol class="guide-olist">
+<li><strong>主视觉必须用矢量格式，角色与文字可移动</strong>：采用矢量源文件设计主视觉与背景板，可灵活调整核心角色与标题间距，无损适配不同宽幅电子屏（如 <code>8×4m</code>、<code>8×3.5m</code>、<code>10752×2688px</code>），避免压字或边缘裁切。
+</li>
+<li><strong>首版画面必打小样，转曲核图层</strong>：更换新搭建公司时，主背景板必须打物理色样防色调偏暗；交付印刷前用设计自查清单逐项核对<strong>字体转曲、出血尺寸、无遗漏图层</strong>。
+</li>
+<li><strong>指引牌功能优先于美观</strong>：箭头极大、高处悬挂（尤其卫生间与家长接送口标识）；同一入口若同时举办两项活动，用<strong>超大文字区分入口</strong>而非仅靠颜色图案，并将两场拍照背景板分置左右两侧防混流。
+</li>
+<li><strong>手举牌宁减图案也要字极大、用数字、双面印</strong>：机构名太小远看不清；改成双面超大数字牌，主持人与引导员远距一秒识别。
+</li>
+<li><strong>场内分色四面立柱 + 维修区单独立柱 + 进度二维码</strong>：各挑战级别统一采用固定高饱和色系（如启蒙级绿、探索级蓝、入门级红、新秀级紫、进阶级橙），做四面立柱+超大白字描边，连同 <strong><code>A 维修区</code></strong> 一并立柱标识，场馆 360° 一秒定位；同时用现场标签机在立柱上贴对应分区进度二维码，裁判长扫码直看完成率，破损随时补打。
+</li>
+<li><strong>弹性折叠 A 字板「挑战区」软围挡与顶屏正向引导</strong>：开放挑战城市站、展厅或学校场馆可采用成排折叠式弹性 A 字板快速划定「挑战区」边界——轻便快展、边缘柔软更适合儿童现场；有高空 LED 顶屏的大型体育馆可在活动全程循环展示暖心提示（如「感谢各位裁判/工作人员 · 请给各位选手多点耐心 · 请对每位保持公平公正」），提升现场温度。
+</li>
+<li><strong>室外道旗严禁带底部旋转横杆</strong>：2026 北京站曾因新道旗加装下横杆、遇风旋转差点打伤路人；室外一律采用稳固原始道旗配重水袋及木质加重立屏。
+</li>
+</ol>
+<figure class="diagram"><img src="./assets/photos/photo-13-signage-real.png" alt="大型场馆高辨识度导视系统实拍精选" loading="lazy"><figcaption>大型场馆高辨识度导视系统实拍精选</figcaption></figure>
+<figure class="diagram"><img src="./assets/photos/photo-15-zone-signage-real.png" alt="场内分色四面立柱、弹性挑战区软围挡与顶屏正向引导示范" loading="lazy"><figcaption>场内分色四面立柱、弹性挑战区软围挡与顶屏正向引导示范</figcaption></figure>
+<h3 id="102仪式感双颁奖模式与高口碑激励设计">10.2 仪式感、双颁奖模式与高口碑激励设计</h3>
+<ul class="guide-list">
+<li><strong>两种颁奖模式灵活选择</strong>：
+<ul class="guide-list nested-list">
+<li><strong>分散/流水颁奖（强烈推荐城市站与低龄场）</strong>：队伍完题签字后，裁判在胸牌/卡片贴高区分度彩色奖等贴纸 → 凭贴纸到颁奖区换取奖牌/奖杯并按机构拍照留念 → <strong>专人当场回收已拍照贴纸（堵住 2026 杭州站发现的“贴纸转贴冒领”漏洞！）</strong> → 提早完成挑战的孩子可回到场内继续体验趣味任务，避免早退无人看管。
+</li>
+<li><strong>领奖区「分奖等立柱 + 一米线平行分流通道」标杆摆法（亚洲分会实战）</strong>：将 <strong><code>金奖（红）/ 一等奖（黄）/ 二等奖（银）/ 三等奖（橙）</code></strong> 做成高辨识度独立色柱并直连对应平行一米线排队通道；队伍体量最大的<strong>一等奖专门拆设 2 根立柱与双通道</strong>（如单拆 <code>启蒙/探索/入门</code> 低龄专道），实现“远看立柱找奖等 → 顺线入道 → 直达背后长桌领奖”的零穿插、零拥堵动线。
+</li>
+<li><strong>集中颁奖典礼（推荐亚洲分会与国际大会）</strong>：舞台前拉一米线划分专属摄影区；低龄队伍尽量每批多上台以防颁奖区拥堵；<strong>先上台再由嘉宾/裁判长挂奖牌</strong>增强荣誉感；嘉宾发言双语字幕用<strong>人工切页 PPT</strong>（绝不做成无法控速的死视频）。
+</li>
+</ul>
+</li>
+<li><strong>勇士巡游免排队法（2026 东莞站）</strong>：巡游切忌强制按编号死板排队（极其耗时混乱），改为自由有序上场、主持人直接看双面大号手举牌唱名致敬；<strong>巡游旗帜绝不提前穿到旗杆上</strong>（否则堆在一起根本找不到对应机构）。
+</li>
+<li><strong>深圳站“双档即时激励徽章”标杆方案</strong>：除正式奖牌外，增设“站点标签小徽章（完成 1 项任务即得）”与“双档勇士徽章（入门级 25 分小章 / 65+ 大章；高组别完成 1 常规给小章，完成或<strong>尝试 3 次及以上</strong>附加任务即给大章）”。这套设计精准回应了家长最看重的教育价值——<strong>努力尝试本身就被看见、零空手、反馈即时</strong>。
+</li>
+<li><strong>特别活动防混乱原则</strong>：现场嘉年华/特别活动游戏切忌设计 3 人以上大型团队游戏，徽章种类宜精不宜多（2026 北京国际大会曾因徽章种类过多引发孩子绕过摊位翻箱子搜寻，场面难以控制）。
+</li>
+</ul>
+<figure class="diagram"><img src="./assets/photos/photo-14-honors-backdrop-real.png" alt="奖牌提前拆袋竖装、即时激励小徽章与规范主视觉舞台实拍" loading="lazy"><figcaption>奖牌提前拆袋竖装、即时激励小徽章与规范主视觉舞台实拍</figcaption></figure>
+<figure class="diagram"><img src="./assets/photos/photo-16-award-queue-signage-real.png" alt="颁奖区分奖等立柱与一米线平行分流通道示范（亚洲分会）" loading="lazy"><figcaption>颁奖区分奖等立柱与一米线平行分流通道示范（亚洲分会）</figcaption></figure>
+<h3 id="103摄影与品宣彻底解决拍了却找不到">10.3 摄影与品宣：彻底解决“拍了却找不到”</h3>
+<p>机构决定下一年是否继续报名，很大程度取决于<strong>能否拿到高质量、全覆盖的招生宣传照片</strong>。2025/2026 国际大会与北京站复盘总结出四条摄影管理铁律：</p>
+<ol class="guide-olist">
+<li><strong>按级别/分区独立建相册 + 精选置顶</strong>：严禁把 7,000 张照片全堆在 1 个大相册里大海捞针！喔图直播必须按 <code>新秀1区 / 入门A / PRE / 舞台颁奖</code> 建子相册，并设置长期置顶的“热门精选”栏。
+</li>
+<li><strong>号码布清晰露号，激活 AI 找图</strong>：<strong>号码布必须印制清晰的队伍编号</strong>；摄影师构图须尽量保证号码布清晰可见，并多拍专注搭建调试的真实动态瞬间，减少千篇一律的“比耶摆拍”。
+</li>
+<li><strong>1 名摄影师配 1 名志愿者“跟拍划勾”</strong>：给志愿者一份本分区队伍名单，拍到一队划一个勾（必要时在胸牌/装备贴鲜艳圆点标记，如“给蜜蜂做标记”），确保 <strong>100% 队伍全覆盖</strong>，零漏拍投诉。
+</li>
+<li><strong>双备份冷归档</strong>：第三方相册有 1–3 年过期风险，活动后原图与视频素材必须落盘本地固态硬盘 + 云盘双备份。
+</li>
+</ol>
+</section>
+<section class="chapter-sec" data-sec="第十一章jbc核心数字化组织工具逐项实战手册" data-title="第十一章：JBC 核心数字化组织工具逐项实战手册">
+<div class="ch-kicker">第十一章</div>
+<h2 id="第十一章jbc核心数字化组织工具逐项实战手册">JBC 核心数字化组织工具逐项实战手册</h2>
+<p>为降低城市站与大型分会的重复人工失误，ITCCC 围绕“布场→印题→计分培训→寻位→控时→统分”全链路研发了 <strong>6 款轻量化 Web 工具</strong>（均无需安装客户端、浏览器即开即用）。本章对每款工具的适用场景、操作步骤与实战避坑做独立拆解。</p>
+<figure class="diagram"><img src="./assets/10-digital-toolchain-loop.png" alt="JBC 数字化组织工具链全景与“筹备→执行→复盘”进化飞轮" loading="lazy"><figcaption>JBC 数字化组织工具链全景与“筹备→执行→复盘”进化飞轮</figcaption></figure>
+<h3 id="111jbc学术布场图自动生成工具bbxueshubuchangtuitcccapp">11.1 JBC 学术布场图自动生成工具（<code>bbxueshubuchangtu.itccc.app</code>）</h3>
+<ul class="guide-list">
+<li><strong>工具入口</strong>：<code>https://bbxueshubuchangtu.itccc.app/</code>
+</li>
+<li><strong>解决痛点</strong>：面对数百支队伍、多日/多场次（如国际大会 13 日与 14 日分场），纯手工在 Excel 里排格子极易出现编号漏号、错位与跨日同步失误。
+</li>
+</ul>
+<figure class="diagram"><img src="./assets/tools/tool-01-floorplan-gen.png" alt="JBC 学术布场图自动生成工具配置与预览界面" loading="lazy"><figcaption>JBC 学术布场图自动生成工具配置与预览界面</figcaption></figure>
+<h4 id="标准操作五步法sop">标准操作五步法（SOP）</h4>
+<ol class="guide-olist">
+<li><strong>先做物理规划</strong>：先用 Shapr3D 或草图规划场馆各分区级别、队伍数与每个分区的行列上限。
+</li>
+<li><strong>整理《裁判安排》表</strong>：按分区规划顺序填好标准 <code>裁判安排</code> Sheet（可直接复用第六章提供的脱敏 Excel 模板），可保留原有底色与异常高亮。
+</li>
+<li><strong>上传并配置宫格布局</strong>：
+<ul class="guide-list nested-list">
+<li>在“场地宫格布局”中点击 <code>＋ 添加分区</code>，将各级别放入对应宫格；同一宫格支持放入多个分区（场地中自动上下相邻堆叠）。
+</li>
+<li>分区标签支持<strong>直接拖拽换格</strong>；点击彩色标签可单独配置该分区每行站数、标题底色与空置位。
+</li>
+<li>多日活动切换顶部 <code>13日场次</code> / <code>14日场次</code> 标签，可用 <strong><code>复制到14日 →</code></strong> 一键复制整场布局后微调；两天不变的级别（如新秀/进阶/高手）自动只生成 1 个共享 Sheet。
+</li>
+</ul>
+</li>
+<li><strong>实时预览与核验</strong>：点击预览，系统自动按<strong>十字站位（上左→下左→上右→下右）</strong>与<strong>列优先连续编号</strong>（同列自上而下连号，方便列首设指引牌）生成完整网格，可拖动顶部缩放条逐区核查。
+</li>
+<li><strong>一键导出交付</strong>：勾选需输出的分类 Sheet 及 <code>保留原始“裁判安排”</code>，点击 <strong><code>生成并下载 Excel</code></strong>，即可直接下发给布场公司、裁判长、领队与成统组。
+</li>
+</ol>
+<hr>
+<h3 id="112jbc任务拆分打印工具renwudayinitcccapp">11.2 JBC 任务拆分打印工具（<code>renwudayin.itccc.app</code>）</h3>
+<ul class="guide-list">
+<li><strong>工具入口</strong>：<code>https://renwudayin.itccc.app/</code>
+</li>
+<li><strong>解决痛点</strong>：官方下发的年度/场次任务包往往是包含全部 11 个级别的单个大 PDF，手工拆分并逐个设置打印机拼版既慢又容易印串级别。
+</li>
+</ul>
+<figure class="diagram"><img src="./assets/tools/tool-02-print-and-timer.png" alt="JBC 任务打印工具与现场倒计时播报生成器界面" loading="lazy"><figcaption>JBC 任务打印工具与现场倒计时播报生成器界面</figcaption></figure>
+<h4 id="标准操作与默认拼版规则">标准操作与默认拼版规则</h4>
+<ol class="guide-olist">
+<li><strong>导出源 PDF</strong>：先将完整任务 PPT 导出为标准 <code>.pdf</code> 文件，拖拽上传至工具第一步区域。
+</li>
+<li><strong>核对 11 级别页码范围（工具内置默认预设）</strong>：
+<ul class="guide-list nested-list">
+<li><strong>4 页拼 1 页（各输出 1 页 PDF）</strong>：启蒙 A（1–4）、启蒙 B（5–8）、启蒙 C（9–12）、探索 A（13–16）、探索 B（17–20）、新秀级（37–40）、进阶级（41–44）、高手级（45–48）。
+</li>
+<li><strong>8 页拼 2 页（各输出 2 页 PDF）</strong>：入门 A（21–28）、入门 B（29–36）。
+</li>
+<li><strong>6 页拼 2 页（可选启用）</strong>：PRE 级（49–54）。
+</li>
+</ul>
+</li>
+<li><strong>预览并批量生成</strong>：点击 <strong><code>预览页面</code></strong> 核对无误后点击 <strong><code>生成所有 PDF</code></strong>，即可按级别独立分包送印。
+</li>
+<li><strong>现场打印防坑检查</strong>：所有任务单送印前务必用普通<strong>黑白打印机</strong>试打 1 份，确认示意图线条、数字与场次标记清晰不发糊；切忌依赖彩打。
+</li>
+</ol>
+<hr>
+<h3 id="113jbc现场倒计时提醒生成器jbc-timeritcccapp">11.3 JBC 现场倒计时提醒生成器（<code>jbc-timer.itccc.app</code>）</h3>
+<ul class="guide-list">
+<li><strong>工具入口</strong>：<code>https://jbc-timer.itccc.app/</code>
+</li>
+<li><strong>解决痛点</strong>：活动现场常因开幕略微延迟导致实际开始时间偏移，学术负责人手工换算 60 分钟 / 30 分钟 / 15 分钟 / 5 分钟播报时间点易出错，且中英文双语播报易漏节点。
+</li>
+</ul>
+<h4 id="标准操作与现场联动">标准操作与现场联动</h4>
+<ol class="guide-olist">
+<li><strong>选择语言与模式</strong>：顶部切换 <code>中文</code> 或 <code>English</code>（国际场/海外场直接一键切换英文）；选择活动类型 <strong><code>开放挑战（90 分钟）</code></strong> 或 <strong><code>亚洲分会（2.5 小时）</code></strong>。
+</li>
+<li><strong>输入实际开始时间</strong>：例如开幕后实际于 <code>15:00</code> 开表，输入 <code>15:00</code>（支持上传本站主视觉作为大屏倒计时背景图）。
+</li>
+<li><strong>一键生成播报逐字稿</strong>：点击 <strong><code>生成文本</code></strong> → <strong><code>复制到剪贴板</code></strong>，工具自动算出所有精准时间节点（如 <code>15:00 开始</code>、<code>15:30 剩 1 小时</code>、<code>16:00 剩 30 分钟</code>、<code>16:15 剩 15 分钟</code>、<code>16:25 剩 5 分钟</code>）并生成完整主持人口播稿，同步发给主持人与学术负责人设闹钟。
+</li>
+<li><strong>投屏运行</strong>：点击 <strong><code>开启倒计时</code></strong> 投射至主舞台大屏，全场队员、裁判与家长实时掌握剩余时间。
+</li>
+</ol>
+<hr>
+<h3 id="114队伍位置查询系统bb-team-finderitcccapp">11.4 队伍位置查询系统（<code>bb-team-finder.itccc.app</code>）</h3>
+<ul class="guide-list">
+<li><strong>工具入口</strong>：<code>https://bb-team-finder.itccc.app/</code>
+</li>
+<li><strong>核心能力</strong>：原生适配手机移动端，支持输入<strong>队员姓名</strong>、<strong>队伍编号</strong>或<strong>裁判编号</strong>一秒查到所属分区、场地位置与场次时间，彻底消除报到处几十名家长领队挤在纸质大表前找号的拥堵。
+</li>
+<li><strong>进阶联动（2026 深圳站实战经验）</strong>：配合现场标签机打印各分区专属二维码贴在分区立柱/三角柱上，裁判长扫码直看本分区进度，码破随时补打。
+</li>
+</ul>
+<hr>
+<h3 id="115jbc成绩快速统计工具jbc-chengjitongjiitcccapp">11.5 JBC 成绩快速统计工具（<code>jbc-chengjitongji.itccc.app</code>）</h3>
+<ul class="guide-list">
+<li><strong>工具入口</strong>：<code>https://jbc-chengjitongji.itccc.app/</code>
+</li>
+<li><strong>核心能力</strong>：从一线“收单记录表”演进而来，专为城市站开放挑战及分区裁判长打造的手机/平板快录工具。
+</li>
+<li><strong>实战用法</strong>：
+<ul class="guide-list nested-list">
+<li>前置收单桌配 1 台平板打开系统，实时可视化监控各个场地/裁判编号的计分单回收状态（见第九章 <code>实拍 12</code>）。
+</li>
+<li>轻量城市站可由裁判长直接用手机录入复核；大型亚洲分会/国际大会则将其与独立连片成统区、双人复核及离线备用校验公式表组合使用，确保零积压、零错漏。
+</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="116jbc裁判志愿者计分单填写标准培训页jbc-scoring-sheetitcccapp">11.6 JBC 裁判志愿者计分单填写标准培训页（<code>jbc-scoring-sheet.itccc.app</code>）</h3>
+<ul class="guide-list">
+<li><strong>工具入口</strong>：<a href="https://jbc-scoring-sheet.itccc.app/" target="_blank" rel="noopener">https://jbc-scoring-sheet.itccc.app/</a>（原生适配电脑大屏横版演示、手机竖屏随时查表、网格总览跳转与打印留存）
+</li>
+<li><strong>解决痛点</strong>：以往一线新裁判在高频执裁下，极易出现“队伍编号乱序、多级别共用单（A/C/F）漏勾具体级别、裁判号误加 <code>J</code> 与进阶级任务号混淆、未让队员签字就放人、漏记启蒙/探索附加任务用时”等失误，导致成绩统计阶段大量返工。本专页将计分单填报规范彻底标准化与可视化。
+</li>
+<li><strong>全 10 章内容架构（附 9 分钟配音动画培训视频）</strong>：
+<ol class="guide-olist nested-list">
+<li><strong>核心铁律与 6 条通用规范（第 1–2 页）</strong>：明确“成绩以签字纸质成绩单为准；奖等贴纸按人发放、一人一张”，系统梳理表头四要素零漏填（日期 / 上午下午 / 具体级别 / 纯数字裁判号）、三码一致由小到大预填、单横线划改+裁判简签禁涂黑、队员代表必签字、即录即传+拍照留底+原件上交。
+</li>
+<li><strong>往届高频填错真实图例对比（第 3 页）</strong>：用真实计分单局部对比拆解 3 类最高发填错案例及正确写法，直观预警成统串行与无法归组风险。
+</li>
+<li><strong>A–F 全六类真实计分单逐格手写示范（第 4–9 页）</strong>：逐页覆盖 <strong>A（启蒙 A&amp;B）、B（启蒙 C）、C（探索 A&amp;B）、D（入门 A）、E（入门 B）、F（新秀/进阶/高手）</strong>，左侧展示带蓝字标准手写示范与彩色虚线框的真实 A4 计分单（支持点击放大细看），右侧按 ①→⑤ 逐步对照核验。
+</li>
+<li><strong>奖等贴纸发放与交接终检闭环（第 10 页）</strong>：明确未来工程师/探索工程师/勇士徽章贴纸发放判定、纪念币与大拇指纪念币贴纸激励规则，以及场尾拍照上传留底、原件交裁判长与物料分类回收 4 步收尾。
+</li>
+</ol>
+</li>
+<li><strong>推荐现场用法</strong>：
+<ul class="guide-list nested-list">
+<li><strong>T-3 线上预习</strong>：在裁判志愿者微信群发送页面链接，要求全员先看内置 9 分钟配音动画视频并重点细看自己执裁级别对应的 A–F 示范页；
+</li>
+<li><strong>T-0 岗前 10 分钟速训</strong>：裁判长在现场大屏打开页面总览，快速切换对应级别单据强调“先签字、再发贴纸、后放行”与纯数字裁判号规范；
+</li>
+<li><strong>执裁中随时对照</strong>：裁判员手机收藏该链接，遇到跨级换场（如上午 A 单换下午 F 单）3 秒翻到对应页面核对填写格式，杜绝无效成绩单。
+</li>
+</ul>
+</li>
+</ul>
+</section>
+<section class="chapter-sec" data-sec="第十二章jbc实用计算器套件与物料分装模板" data-title="第十二章：JBC 实用计算器套件与物料分装模板">
+<div class="ch-kicker">第十二章</div>
+<h2 id="第十二章jbc实用计算器套件与物料分装模板">JBC 实用计算器套件与物料分装模板</h2>
+<p>为了让一线组织者告别“手工翻公式、漏算备品、算错跨级裁判袋子”的繁琐工作，我们在网页版手册（<a href="./index.html">index.html</a>）及独立计算器页面（<a href="./calculators.html">calculators.html</a>）中内置了 <strong>4 套即开即用的离线交互式计算器</strong>，并配套提供带动态公式的脱敏 Excel 模板：</p>
+<blockquote>📎 <strong>脱敏公式版分装模板</strong>：<a href="./templates/JBC裁判物料分装与总需计算模板（脱敏版）.xlsx" download>JBC裁判物料分装与总需计算模板（脱敏版）.xlsx</a>（含 <code>裁判物料分装</code> 与 <code>级别物料基准</code> 双表联动，自动依据上午/下午级别取最大道具需求、高亮跨级裁判、按实测冗余率自动向上取整计算建议出库总量）<br>🧮 <strong>独立在线计算器页面</strong>：<a href="./calculators.html">calculators.html</a>（打开浏览器即可离线使用，支持一键导出 CSV）</blockquote>
+<h3 id="121内置四大实用计算器功能说明">12.1 内置四大实用计算器功能说明</h3>
+<ol class="guide-olist">
+<li><strong>计算器 ①：裁判物料分装 &amp; 全场道具总需计算器</strong>（基于北京站真实分装表升级）
+<ul class="guide-list nested-list">
+<li>输入各级别上午/下午队伍数或直接逐行编辑任意裁判的上/下午执裁级别，自动生成<strong>逐袋分装明细表</strong>（自动判定计分单代码 <code>A–F</code>、乒乓球、飞叠杯、易拉罐、EVA 方块、纸盒、大拇指贴纸、胸牌/笔/板夹/马甲/检录贴/厨房计时器）。
+</li>
+<li>自动用醒目黄条标出<strong>上下午跨级换场裁判</strong>，防止分装漏装下午道具；支持切换易拉罐 <code>4 罐/场地（推荐动态池）</code> 或 <code>5 罐/场地</code> 模式；支持<strong>自定义新增任意物料</strong>（可指定适用级别、单位、每袋默认数与备品冗余率，并可在表中逐袋微调，自动本地记忆）；自动叠加实测备品冗余率汇总建议出库总量，支持<strong>一键导出 CSV</strong>（含全部自定义列）。
+</li>
+</ul>
+</li>
+<li><strong>计算器 ②：场馆面积、场地数与志愿者配比估算器</strong>
+<ul class="guide-list nested-list">
+<li>输入各级别单场队伍数及活动层级，实时测算所需净场馆面积（<code>3–4 ㎡/人 + 500 ㎡ 领队区</code>）、标准场地数、裁判数、秩序/仪式/成统志愿者人数以及各色马甲采购量（自动每色 <code>+20</code> 件余量）。
+</li>
+</ul>
+</li>
+<li><strong>计算器 ③：奖牌 / 奖杯 / 荣誉胸章采购测算器</strong>
+<ul class="guide-list nested-list">
+<li>内置附录 D 历年千人级亚洲分会真实获奖率基准，输入各级别预计人数与损耗余量（默认 <code>15%</code>），一键算出金奖牌、一/二/三等奖牌、金奖奖杯、分级别奖杯贴纸与低龄胸章采购建议量。
+</li>
+</ul>
+</li>
+<li><strong>计算器 ④：活动日时间轴 &amp; 倒计时播报节点计算器</strong>
+<ul class="guide-list nested-list">
+<li>输入实际挑战开始时刻与挑战时长（<code>90 分钟</code> 开放挑战 / <code>150 分钟</code> 亚洲分会 / 自定义），立即生成入场、开幕、发布任务以及剩余 <code>60 / 30 / 15 / 5 分钟</code> 精准时刻与可一键复制的中英文播报提示。
+</li>
+</ul>
+</li>
+</ol>
+
+<div class="calc-suite" id="jbc-calc-suite">
+  <div class="calc-tabs" role="tablist">
+    <button class="calc-tab active" data-tab="pack" type="button">📦 ① 裁判物料分装与总需</button>
+    <button class="calc-tab" data-tab="venue" type="button">🏟️ ② 场馆面积与志愿者</button>
+    <button class="calc-tab" data-tab="awards" type="button">🏆 ③ 奖牌奖杯采购测算</button>
+    <button class="calc-tab" data-tab="timer" type="button">⏰ ④ 活动日日程与播报</button>
+  </div>
+
+  <!-- TAB 1: Referee Packing & Total Props -->
+  <div class="calc-panel active" id="panel-pack">
+    <div style="font-size:13px;color:#475569;margin-bottom:10px;">
+      基于北京站真实分装表升级：每名裁判的立式纸袋按<strong>上午/下午所执裁级别的并集最大值</strong>自动配齐道具；跨级换场裁判自动<strong>亮黄警示</strong>；底部自动叠加实测备品冗余率汇总建议出库总量。
+    </div>
+    <div class="calc-bar">
+      <div class="calc-field">
+        <span>易拉罐配比策略</span>
+        <select id="pack-can-mode">
+          <option value="16" selected>4 罐/场地（16罐/裁 · 推荐动态池）</option>
+          <option value="20">5 罐/场地（20罐/裁 · 传统满配）</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;align-items:flex-end;">
+        <button class="calc-btn btn-amber" id="btn-toggle-custom" type="button">🧩 ＋ 自定义新增物料</button>
+        <button class="calc-btn btn-primary" id="btn-add-ref" type="button">＋ 新增 1 名裁判</button>
+        <button class="calc-btn btn-ghost" id="btn-reset-pack" type="button">↺ 恢复 20 人示范</button>
+        <button class="calc-btn btn-green" id="btn-export-pack" type="button">📥 导出分装 CSV</button>
+      </div>
+    </div>
+
+    <div class="custom-mat-box" id="custom-mat-box">
+      <div class="custom-mat-head">
+        <span>🧩 自定义新增物料（自动追加分装表新列、实时叠加冗余并随 CSV 一并导出）</span>
+        <span style="font-size:11.5px;font-weight:600;color:#475569;">支持按级别自动配发，也可在表格内逐袋单独微调</span>
+      </div>
+      <div class="custom-mat-form">
+        <label class="calc-field">物料名称<input type="text" id="cm-name" placeholder="如：纸巾 / 3D道具 / 透明胶" style="min-width:170px;"></label>
+        <label class="calc-field">单位<input type="text" id="cm-unit" value="个" style="width:62px;min-width:62px;"></label>
+        <label class="calc-field">每袋默认数<input type="number" id="cm-qty" min="0" value="1" style="width:82px;"></label>
+        <label class="calc-field">备品冗余 (%)<input type="number" id="cm-red" min="0" max="200" value="20" style="width:82px;"></label>
+        <button class="calc-btn btn-primary" id="btn-add-custom-mat" type="button">＋ 添加到分装表</button>
+      </div>
+      <div class="lv-checks" id="cm-levels">
+        <strong style="line-height:26px;color:#1E3A8A;">适用级别：</strong>
+        <label><input type="checkbox" id="cm-lv-all" checked> <strong>全部级别</strong></label>
+        <label><input type="checkbox" class="cm-lv" value="启蒙级A" checked> 启蒙A</label>
+        <label><input type="checkbox" class="cm-lv" value="启蒙级B" checked> 启蒙B</label>
+        <label><input type="checkbox" class="cm-lv" value="启蒙级C" checked> 启蒙C</label>
+        <label><input type="checkbox" class="cm-lv" value="探索级A" checked> 探索A</label>
+        <label><input type="checkbox" class="cm-lv" value="探索级B" checked> 探索B</label>
+        <label><input type="checkbox" class="cm-lv" value="入门级A" checked> 入门A</label>
+        <label><input type="checkbox" class="cm-lv" value="入门级B" checked> 入门B</label>
+        <label><input type="checkbox" class="cm-lv" value="新秀级" checked> 新秀级</label>
+        <label><input type="checkbox" class="cm-lv" value="进阶级" checked> 进阶级</label>
+        <label><input type="checkbox" class="cm-lv" value="高手级" checked> 高手级</label>
+      </div>
+      <div class="custom-chips" id="custom-mat-chips"></div>
+    </div>
+
+    <div class="kpi-grid" id="pack-kpis"></div>
+
+    <div class="calc-tbl-wrap">
+      <table class="calc-tbl" id="pack-table">
+        <thead id="pack-thead"></thead>
+        <tbody id="pack-tbody"></tbody>
+        <tfoot id="pack-tfoot"></tfoot>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 2: Venue Area & Volunteers -->
+  <div class="calc-panel" id="panel-venue">
+    <div style="font-size:13px;color:#475569;margin-bottom:10px;">
+      输入<strong>单场同时在场</strong>的各级别队伍数，自动按 JBC 标准公式（<code>3–4 ㎡/人 + 500 ㎡ 领队休息区</code>）与执裁配比测算场馆面积、总场地数、各类志愿者与各色马甲（自动每色 +20 件余量）。
+    </div>
+    <div class="calc-bar">
+      <div class="mini-grid-inputs">
+        <label class="calc-field">启蒙A (队)<input type="number" min="0" value="24" class="v-in" data-lv="QA"></label>
+        <label class="calc-field">启蒙B (队)<input type="number" min="0" value="9" class="v-in" data-lv="QB"></label>
+        <label class="calc-field">启蒙C (队)<input type="number" min="0" value="35" class="v-in" data-lv="QC"></label>
+        <label class="calc-field">探索A (队)<input type="number" min="0" value="47" class="v-in" data-lv="TA"></label>
+        <label class="calc-field">探索B (队)<input type="number" min="0" value="35" class="v-in" data-lv="TB"></label>
+        <label class="calc-field">入门A (队)<input type="number" min="0" value="21" class="v-in" data-lv="RA"></label>
+        <label class="calc-field">入门B (队)<input type="number" min="0" value="32" class="v-in" data-lv="RB"></label>
+        <label class="calc-field">新秀级 (队)<input type="number" min="0" value="62" class="v-in" data-lv="X"></label>
+        <label class="calc-field">进阶级 (队)<input type="number" min="0" value="9" class="v-in" data-lv="J"></label>
+        <label class="calc-field">高手级 (队)<input type="number" min="0" value="4" class="v-in" data-lv="G"></label>
+        <label class="calc-field">每队均人数<input type="number" min="1" max="5" step="0.5" value="2" id="v-ppl"></label>
+        <label class="calc-field">活动层级
+          <select id="v-tier">
+            <option value="open" selected>开放挑战（城市站）</option>
+            <option value="asia">亚洲分会（区域大型）</option>
+            <option value="intl">国际大会（多日旗舰）</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div class="kpi-grid" id="venue-kpis"></div>
+    <div id="venue-detail" style="font-size:13px;background:#F8FAFC;border:1px solid #DCE4EE;border-radius:9px;padding:12px 15px;line-height:1.7;"></div>
+  </div>
+
+  <!-- TAB 3: Awards & Trophies -->
+  <div class="calc-panel" id="panel-awards">
+    <div style="font-size:13px;color:#475569;margin-bottom:10px;">
+      内置附录 D 历年千人级亚洲分会真实获奖率基准，输入各级别<strong>总参与学生人数</strong>与损耗余量，实时生成奖牌、金奖奖杯、分级别贴纸与低龄荣誉胸章采购建议清单。
+    </div>
+    <div class="calc-bar">
+      <div class="mini-grid-inputs">
+        <label class="calc-field">启蒙A (人)<input type="number" min="0" value="120" class="a-in" data-lv="QA"></label>
+        <label class="calc-field">启蒙B/C (人)<input type="number" min="0" value="160" class="a-in" data-lv="QBC"></label>
+        <label class="calc-field">探索A/B (人)<input type="number" min="0" value="140" class="a-in" data-lv="TAB"></label>
+        <label class="calc-field">入门A (人)<input type="number" min="0" value="80" class="a-in" data-lv="RA"></label>
+        <label class="calc-field">入门B (人)<input type="number" min="0" value="150" class="a-in" data-lv="RB"></label>
+        <label class="calc-field">新秀级 (人)<input type="number" min="0" value="220" class="a-in" data-lv="X"></label>
+        <label class="calc-field">进阶级 (人)<input type="number" min="0" value="60" class="a-in" data-lv="J"></label>
+        <label class="calc-field">高手级 (人)<input type="number" min="0" value="30" class="a-in" data-lv="G"></label>
+        <label class="calc-field">损耗余量 (%)<input type="number" min="0" max="50" value="15" id="a-buf"></label>
+      </div>
+    </div>
+    <div class="kpi-grid" id="awards-kpis"></div>
+    <div class="calc-tbl-wrap">
+      <table class="calc-tbl" id="awards-tbl">
+        <thead>
+          <tr><th>级别</th><th>参与人数</th><th>金奖牌</th><th>一等奖牌</th><th>二等奖牌</th><th>三等奖牌</th><th>金奖奖杯/贴纸</th><th>低龄荣誉胸章</th></tr>
+        </thead>
+        <tbody id="awards-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 4: Event Day Schedule & Announcement Script -->
+  <div class="calc-panel" id="panel-timer">
+    <div style="font-size:13px;color:#475569;margin-bottom:10px;">
+      输入<strong>挑战正式开始时间</strong>与活动时长，自动反推志愿者提前 15 分钟报到、入场检录、开幕发布以及剩余 60 / 30 / 15 / 5 分钟全部播报节点与中英文逐字稿。
+    </div>
+    <div class="calc-bar">
+      <label class="calc-field">挑战开始时间<input type="time" id="t-start" value="10:30"></label>
+      <label class="calc-field">挑战总时长
+        <select id="t-dur">
+          <option value="90" selected>开放挑战（90 分钟）</option>
+          <option value="150">亚洲分会（150 分钟 / 2.5 小时）</option>
+          <option value="120">标准单场（120 分钟 / 2 小时）</option>
+        </select>
+      </label>
+      <label class="calc-field">播报语言
+        <select id="t-lang">
+          <option value="zh" selected>中文标准稿</option>
+          <option value="en">English Script</option>
+        </select>
+      </label>
+      <button class="calc-btn btn-amber" id="btn-copy-script" type="button" style="margin-left:auto;">📋 一键复制完整播报稿</button>
+    </div>
+    <div class="kpi-grid" id="timer-kpis"></div>
+    <textarea class="script-box" id="timer-script" readonly></textarea>
+  </div>
+</div>
+
+</section>
+<section class="chapter-sec" data-sec="第十三章活动后复盘收尾与生态增长飞轮" data-title="第十三章：活动后复盘收尾与生态增长飞轮">
+<div class="ch-kicker">第十三章</div>
+<h2 id="第十三章活动后复盘收尾与生态增长飞轮">活动后复盘收尾与生态增长飞轮</h2>
+<h3 id="131活动后t14天收尾与场场进化闭环">13.1 活动后 T+14 天收尾与“场场进化”闭环</h3>
+<p>一场活动的真正结束，不是闭幕式灯光熄灭，而是以下 <strong>8 项收尾动作</strong> 全部画上句号：</p>
+<ul class="guide-list">
+<li class="task-item"><label><input type="checkbox"> <span><strong>自有人员清点押运</strong>：所有原始计分单、备用设备、可回收物料（奖牌余量、厨房计时器、对讲机、工具箱）由内部人员清点运回仓库并更新库存台账。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>结果归档与证书核发</strong>：<strong>活动结束 1 周内</strong>按组委会标准表格提交最终官方成绩与各级别任务完成率分析报告；官网开放可查可分享证书（印上机构全称及连续参与年份角标）；及时补寄现场未领奖品。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>分层致谢与素材交付</strong>：48 小时内向场馆方、赞助商（附带赞助露出照片与活动简报）、嘉宾、裁判长、志愿者及领队发送正式感谢信与精选图库链接。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>三方反馈回收</strong>：分别向领队/机构、家长、志愿者回收轻量线上问卷（含场地体验、题目难度、秩序与建议）。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>两周内财务结算</strong>：项目负责人发起统一报销与返佣核对，结清场馆、搭建、餐饮与专家费用，输出最终决算对比表。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>72 小时内开复盘会并沉淀归档</strong>：对照总控流水台账与仲裁分类表，将本站新发现的经验与问题整理沉淀至团队复盘台账，并明确转化动作（改检查清单、改模板还是改软件工具）。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>长效生态运营（高留存增长动作）</strong>：推行 <strong>JBC 通行护照</strong>（按开放挑战/亚洲分会/国际大会集章换老学员徽章）、<strong>连续参与“JBC 校友”认证</strong>、<strong>星级合作机构与持续带队教练授牌</strong>，以及非获奖队伍的工程笔记/成长故事展评，让一次活动变成伴随孩子多年的成长旅程。</span></label>
+</li>
+</ul>
+</section>
+<section class="chapter-sec" data-sec="实用附录可直接打印勾选" data-title="实用附录（可直接打印勾选）">
+<h2 id="实用附录可直接打印勾选">实用附录（可直接打印勾选）</h2>
+<div class="callout callout-tip"><div class="callout-title">💡 实战建议</div><div class="callout-body"><strong>各模块独立可打印 A4 检查清单套装（10 套 · 一模块一页标准 A4）</strong><br>专为活动现场夹板巡检与分模块交接排版（每套严格控制为 1 页 A4，黑白/彩色激光打印均清晰，带责任人、对讲频道、异常备忘与复核签字栏）：<br>- 🖨️ <strong>在线筛选 / 批量填站点日期 / 单页或整套打印</strong>：<a href="./checklists.html">打开可打印 A4 检查清单页面（checklists.html）</a><br>- 📥 <strong>直接下载打印 10 页完整版 PDF</strong>：<a href="./templates/JBC各模块可打印A4检查清单套装.pdf" download>JBC各模块可打印A4检查清单套装.pdf</a></div></div>
+<div class="table-wrap"><table><thead><tr><th>编号</th><th>模块 / 角色</th><th>检查清单名称（每套独立 1 页 A4）</th><th>适用时机</th></tr></thead><tbody><tr><td><strong>CL-01</strong></td><td>看场与布场组</td><td>JBC 看场踩点 15 项必核检查表</td><td><code>T-6 周 ~ T-4 周</code> 实地看场</td></tr><tr><td><strong>CL-02</strong></td><td>布场与安全组</td><td>T-1 布场完工与场地安全验收检查单</td><td><code>T-1 完工 &amp; T-0 开场前 60 分</code></td></tr><tr><td><strong>CL-03</strong></td><td>学术与物料组</td><td>学术场地铺设与裁判道具分装核查单</td><td><code>T-1 布场 &amp; 物料出库</code></td></tr><tr><td><strong>CL-04</strong></td><td>报名与志愿者组</td><td>报到处、领队对接与志愿者到岗核查单</td><td><code>T-1 预装 &amp; T-0 07:30–09:00</code></td></tr><tr><td><strong>CL-05</strong></td><td>秩序与安保组</td><td>秩序管控、安全护送与动线疏导检查单</td><td><code>T-0 全天（入场/挑战/退场）</code></td></tr><tr><td><strong>CL-06</strong></td><td>学术与总裁判长</td><td>裁判长控场与一线执裁标准核查单</td><td><code>T-0 执裁前/中/午间复盘</code></td></tr><tr><td><strong>CL-07</strong></td><td>成绩统计组</td><td>成绩统计“零错漏”闭环与发布前 6 红线核查单</td><td><code>T-0 收单录入 &amp; 发布前强检</code></td></tr><tr><td><strong>CL-08</strong></td><td>仪式与颁奖组</td><td>仪式播报、颁奖分流通道与摄影全覆盖检查单</td><td><code>T-1 彩排 &amp; T-0 全天</code></td></tr><tr><td><strong>CL-09</strong></td><td>指挥中心（总控）</td><td>活动日总控时间轴与跨模块巡检调度单</td><td><code>T-0 全天分时段巡检</code></td></tr><tr><td><strong>CL-10</strong></td><td>指挥中心 / 财务 / 品宣</td><td>活动后 T+14 天收尾、归档与复盘进化检查单</td><td><code>T+0 晚 ~ T+14 天</code></td></tr></tbody></table></div>
+<hr>
+<h3 id="附录ajbc看场踩点15项必核表">附录 A：JBC 看场踩点 15 项必核表</h3>
+<div class="table-wrap"><table><thead><tr><th>序号</th><th>核查项</th><th>现场实测记录要点</th><th>确认</th></tr></thead><tbody><tr><td>1</td><td>净可用面积与 CAD 图</td><td>扣除看台、篮球架、柱子、杂物后是否满足 <code>3–4 ㎡/人</code>？拿到精确 CAD？</td><td><span class="chk-box">☐</span></td></tr><tr><td>2</td><td>地面材质与地胶</td><td>是否木地板需铺地毯保护？挑战地图区是否无起皱地胶、地面平整干燥？</td><td><span class="chk-box">☐</span></td></tr><tr><td>3</td><td>进场布场档期</td><td>场馆是否允许 <strong>T-1 至少提前半天至一天</strong> 进场搭建铺毯？</td><td><span class="chk-box">☐</span></td></tr><tr><td>4</td><td>舞台与大屏尺寸</td><td>舞台长宽高、大屏分辨率/比例及起算高度（地面还是舞台起）？</td><td><span class="chk-box">☐</span></td></tr><tr><td>5</td><td>电源与 380V 接口</td><td>墙插、柱背隐藏插座与电箱位置？是否够供控台、成统与高组别充电区？</td><td><span class="chk-box">☐</span></td></tr><tr><td>6</td><td>消防栓与安全出口</td><td>标出所有消防栓（综合服务台须避让 ≥ 2m）与消防通道禁堵范围？</td><td><span class="chk-box">☐</span></td></tr><tr><td>7</td><td>卸货通道与货梯</td><td>货车进出高度限制、卸货路线、货梯尺寸或楼梯搬运距离？</td><td><span class="chk-box">☐</span></td></tr><tr><td>8</td><td>功能房间配套</td><td>仓库/学术物料室、志愿者存包室、裁判长午间会议室、家长等候区？</td><td><span class="chk-box">☐</span></td></tr><tr><td>9</td><td>场内外卫生间</td><td>场内与<strong>场外</strong>卫生间位置、数量、通道畅通度及卫生纸补给责任？</td><td><span class="chk-box">☐</span></td></tr><tr><td>10</td><td>音响与网络信号</td><td>场馆无线麦是否抗干扰（不行即单租）？手机 5G/Wi-Fi 是否需关闭抑制器？</td><td><span class="chk-box">☐</span></td></tr><tr><td>11</td><td>停车与公共交通</td><td>地下车库/大巴位、收费标准、地铁步行路线（拍好入场引导视频）？</td><td><span class="chk-box">☐</span></td></tr><tr><td>12</td><td>雨天应急预案</td><td>场外集结区能否遮雨？暴雨时是否允许队伍提前入场避雨？</td><td><span class="chk-box">☐</span></td></tr><tr><td>13</td><td>餐饮与饮水政策</td><td>场馆是否允许带餐/设用餐区？各楼层是否有热水/饮水点？</td><td><span class="chk-box">☐</span></td></tr><tr><td>14</td><td>安保保洁与报备</td><td>公安/消防报备周期、场馆方提供的安保与保洁人数及覆盖区域？</td><td><span class="chk-box">☐</span></td></tr><tr><td>15</td><td>保险与夜间留守</td><td>场馆公众险覆盖范围、T-1 夜间器材留守安保与次日最早开门时间？</td><td><span class="chk-box">☐</span></td></tr></tbody></table></div>
+<hr>
+<h3 id="附录bt-1布场完毕活动日开场前30项现场检查清单">附录 B：T-1 布场完毕 &amp; 活动日开场前 30 项现场检查清单</h3>
+<blockquote>直接整合自 JBC 历次复盘沉淀的《现场检查清单-BB》，须由总负责人带队在 <strong>T-1 完工时</strong> 与 <strong>活动日开场前 60 分钟</strong> 双重勾选。</blockquote>
+<h4 id="一布场与安全11项">一、布场与安全（11 项）</h4>
+<ul class="guide-list">
+<li class="task-item"><label><input type="checkbox"> <span><strong>1.</strong> 入口处通道完全畅通，无堆放物料或遮挡物。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>2.</strong> 入口处及全场地面平整，所有地毯接缝用胶带粘牢不绊人。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>3.</strong> 全场巡检清除施工遗留的刀片、钉子、尖锐扎带头等危险物。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>4.</strong> 地面保护到位：舞台下方铺有地毯/木板，铁马底部接触区做好防划保护。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>5.</strong> 舞台上下台阶稳固防滑；吉祥物人偶摆放处于舞台合影构图框内。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>6.</strong> 室外背景板、道旗、立屏配重稳固，绝不占用消防通道，无旋转下横杆隐患。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>7.</strong> 布电安全复核：强电接口绝缘、桌下插板防过载串联、所有过人通道线缆覆<strong>盖线板</strong>。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>8.</strong> 综合服务台避让消防栓 ≥ 2 米，配齐<strong>专用广播话筒</strong>与清晰台号标牌。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>9.</strong> 凹字形出入口铁马与外层一米线双层隔离就位，超长隔离带预留应急口。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>10.</strong> 高组别（新秀/进阶/高手）集中充电区与维修区 ABCD 标牌全部落位。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>11.</strong> 工作人员专用快速通道畅通且入口已挂“访客禁止通行”大号标牌。</span></label>
+</li>
+</ul>
+<h4 id="二学术与场地6项">二、学术与场地（6 项）</h4>
+<ul class="guide-list">
+<li class="task-item"><label><input type="checkbox"> <span><strong>12.</strong> 挑战图纸数量与布场总图 100% 一致，纸面平整无起翘，5cm 胶带粘牢。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>13.</strong> 场地队伍编号按布场图粘贴完毕，且贴在<strong>远端</strong>避开启动区；矮凳裁判号对齐。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>14.</strong> 学术物料存放室独立封闭（不与服务台混放），尺寸与位置满足分装与补给。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>15.</strong> 裁判物料包（立式纸袋、双面大号编号、任务单、计分单、道具）分发方式与到岗点位明确。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>16.</strong> 备用打印机 + 专用电脑开机联网测试通过，打印纸与备用道具按冗余率齐备。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>17.</strong> 分区立柱进度二维码已贴好并扫码实测可打开。</span></label>
+</li>
+</ul>
+<h4 id="三成绩统计3项">三、成绩统计（3 项）</h4>
+<ul class="guide-list">
+<li class="task-item"><label><input type="checkbox"> <span><strong>18.</strong> 独立连片成统区桌椅（2 人 1 桌）、独立布电与插线板全部通电测试正常。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>19.</strong> 前置桌带框数字核对表、快劳夹/分桶纸箱、按半天装袋及平板收单进度屏全部就位。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>20.</strong> 线上成统系统视图（按小区拆分、新增排底、保留未到场）与离线备用公式表双双校验通过。</span></label>
+</li>
+</ul>
+<h4 id="四仪式与颁奖5项">四、仪式与颁奖（5 项）</h4>
+<ul class="guide-list">
+<li class="task-item"><label><input type="checkbox"> <span><strong>21.</strong> 舞台前拍照一米线围栏与摄影师专属拍摄区隔离完毕。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>22.</strong> 颁奖区桌椅、一米线蛇形排队通道就位，单向上下台路线畅通。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>23.</strong> 奖牌提前拆塑料袋竖装入盒，奖杯、贴纸、双档勇士徽章、能量之心与颁奖 KT 板核对无缺。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>24.</strong> 主持人手卡（大场 6 套）与裁判长手卡已自查场次/日期无误；控台翻页志愿者配好对讲机。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>25.</strong> 音响与无线麦试音无断频；大屏倒计时工具（<code>jbc-timer.itccc.app</code>）与 60/30/15/5 分闹钟设定完毕。</span></label>
+</li>
+</ul>
+<h4 id="五秩序志愿者与后勤5项">五、秩序、志愿者与后勤（5 项）</h4>
+<ul class="guide-list">
+<li class="task-item"><label><input type="checkbox"> <span><strong>26.</strong> 前往卫生间、颁奖区、维修区与退场出口的四条核心通道全部畅通，高挂引导牌清晰。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>27.</strong> 志愿者报到处桌椅、指示牌及志愿者存包区桌子就位；各色马甲多备 20 件。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>28.</strong> 矿泉水数量与各楼层/各区摆放点位核查完毕；志愿者餐票与餐区确认到位。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>29.</strong> 各功能区垃圾桶摆放充足；场馆卫生间卫生纸存量核查充足。</span></label>
+</li>
+<li class="task-item"><label><input type="checkbox"> <span><strong>30.</strong> 报名前财务收款账号与最终总控报名数据核对闭环，各模块全员对讲机满电通联。</span></label>
+</li>
+</ul>
+<hr>
+<h3 id="附录c现场印刷与报到包标准清单">附录 C：现场印刷与报到包标准清单</h3>
+<blockquote>结合 JBC 一线实操经验：活动现场默认可能断网，<strong>核心调度与执裁文档必须备齐纸质版</strong>。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>分类</th><th>必备印刷/装配物品</th><th>数量基准与防坑提示</th></tr></thead><tbody><tr><td><strong>裁判与学术印刷</strong></td><td>任务单（1 拼 4 或 1 拼 3 黑白清晰版）、一一对应计分单（右上角印独立页码与裁判号位）、裁判长工作手册、最新判例补充页</td><td>按实际队伍/裁判数 <strong>+15%~20%</strong> 备印；任务单直接印好场次标，绝不现场手写；分区域分包预数好，不让裁判长现场硬数出错。</td></tr><tr><td><strong>成统与总控印刷</strong></td><td>带框数字快速核对表、总控流水台账纸质备表、全量布场总图（A3/A2 彩印）、异常号段提示表</td><td>裁判长、秩序组长、总控、成统人手一份布场总图。</td></tr><tr><td><strong>队伍/领队报到包</strong></td><td>学生白马甲、帽子、帆布包、<strong>印有清晰队伍编号的号码布</strong>（含领队电话栏）、领队胸牌（提前扣挂绳）、家长一次性观摩凭证、布场图与活动日程单</td><td>50 人以上大机构提前按校区拆袋分装；袋外贴清晰标签（正面队名/级别，背面队员姓名）。</td></tr><tr><td><strong>志愿者报到包</strong></td><td>对应颜色马甲（红/绿/黄）、胸牌、岗位一页纸说明书、个人分场次换场表、餐票、纪念徽章/证书</td><td>志愿者纪念品提前在仓库逐个清点，防止现场不够发。</td></tr><tr><td><strong>仪式与应急表单</strong></td><td>主持人/裁判长手卡（6 套）、安全与医疗事件记录表、失物登记表、仲裁申诉登记表</td><td>综合服务台常备应急表单与急救联系方式卡。</td></tr></tbody></table></div>
+<hr>
+<h3 id="附录d各级别奖牌奖杯采购比例测算参考表">附录 D：各级别奖牌/奖杯采购比例测算参考表</h3>
+<blockquote>基于 2024–2025 多次千人级 JBC 亚洲分会真实获奖率统计（如上海 1,509 人、广州 847 人、北京 1,216 人），供新站点编制奖牌奖杯预算与采购量时参考（实际采购建议在理论需求上叠加 <strong>10%–15% 损耗与动态余量</strong>）：</blockquote>
+<div class="table-wrap"><table><thead><tr><th>挑战级别</th><th>历史实际金奖率</th><th>历史实际一等奖率</th><th>历史实际二等奖率</th><th>历史实际三等奖率</th><th>特殊荣誉物料提示</th></tr></thead><tbody><tr><td><strong>启蒙级 A</strong></td><td>—</td><td>65% ~ 73%</td><td>14% ~ 19%</td><td>8% ~ 21%</td><td>低龄一等奖同步配置<strong>荣誉胸章</strong></td></tr><tr><td><strong>启蒙级 B / C</strong></td><td>—</td><td>90% ~ 92%</td><td>5% ~ 8%</td><td>0% ~ 3%</td><td>完题率高，一等奖牌与低龄徽章须备足</td></tr><tr><td><strong>入门级 A</strong></td><td>—</td><td>75% ~ 91%</td><td>3% ~ 25%</td><td>0% ~ 6%</td><td>按实际达标线采购，叠加双档勇士徽章</td></tr><tr><td><strong>入门级 B</strong></td><td>—</td><td>72% ~ 85%</td><td>10% ~ 15%</td><td>5% ~ 18%</td><td>全自主首级，波动略大，一/二等各留余量</td></tr><tr><td><strong>新秀级</strong></td><td>51% ~ 53%</td><td>23% ~ 24%</td><td>10% ~ 14%</td><td>9% ~ 11%</td><td><strong>金奖同步配金奖奖杯 + 级别贴纸</strong></td></tr><tr><td><strong>进阶级</strong></td><td>53%</td><td>14% ~ 29%</td><td>16% ~ 23%</td><td>0% ~ 9%</td><td>金奖奖杯 + 级别贴纸</td></tr><tr><td><strong>高手级</strong></td><td>50% ~ 55%</td><td>30% ~ 50%</td><td>0% ~ 15%</td><td>0% ~ 5%</td><td>队伍基数相对小，建议按 80% 上限备奖杯</td></tr></tbody></table></div>
+<hr>
+<h3 id="附录e高频现场应急与异常处置速查卡">附录 E：高频现场应急与异常处置速查卡</h3>
+<div class="table-wrap"><table><thead><tr><th>突发场景</th><th>第一时间处置动作（SOP）</th><th>责任岗位</th></tr></thead><tbody><tr><td><strong>1. 挑战图纸起皱/被踩破</strong></td><td>裁判先稳住队伍，通过分区换图专线/对讲机呼叫<strong>换图机动员</strong>（不打扰总裁判长）携备用图或硬底板 3 分钟内更换，并补足耽误时间。</td><td>换图机动员 + 布场公司</td></tr><tr><td><strong>2. 机器人零件损坏或短缺</strong></td><td>裁判绝不离岗！呼叫本区绿马甲秩序志愿者护送队员前往<strong>维修区（A/B/C/D）</strong>领备用件维修后原路护送返回。</td><td>秩序志愿者 + 维修区</td></tr><tr><td><strong>3. 队员中途急需上厕所</strong></td><td>秩序志愿者护送往返；若为低龄搭建类限时挑战因如厕中断，经总仲裁批准可按内部标准流程给予 1 次重新计时机会（不对外公开防滥用）。</td><td>秩序志愿者 + 总仲裁</td></tr><tr><td><strong>4. 【仅飞行挑战】发现超规设备/电池（如超压电池）</strong></td><td>仅适用于飞行挑战：允许孩子完成现场体验以保护积极性，但<strong>不参与标准组排名</strong>；参考普通组分数授予奖等，<strong>最高仅授予一等奖，明确不授予金奖</strong>（2026 广州站标准判例）。</td><td>飞行挑战裁判长 + 总仲裁</td></tr><tr><td><strong>5. 现场新增补报或报错组别</strong></td><td>走五步流水：①总控台账登记 → ②学术安排至预留机动空位 → ③裁判长派助理执裁 → ④成统追加至表尾（原编号不变）→ ⑤工作群闭环同步。</td><td>总控 + 学术 + 成统</td></tr><tr><td><strong>6. 家长情绪激动冲场/隔栏指导</strong></td><td>秩序员微笑隔绝并引导至综合服务台或沟通区，切忌在孩子面前争吵；涉及规则争议交由总仲裁持规则原文与原始签字计分单理性说明。</td><td>秩序组长 + 总仲裁</td></tr><tr><td><strong>7. 现场断网或成统系统异常</strong></td><td>立即切入<strong>离线应急模式</strong>：纸质单据照常流转、双人录入本地离线校验公式表；待网络恢复后统一同步，绝不让技术故障阻断活动节奏。</td><td>成统负责人 + 技术支持</td></tr><tr><td><strong>8. 学生与领队走散</strong></td><td>立即护送至综合服务台安抚，通过号码布领队电话直联并用服务台<strong>专用广播话筒</strong>寻人，通知各出口核验，核实身份后由领队签领带回。</td><td>综合服务台 + 秩序组</td></tr></tbody></table></div>
+<hr>
+<p><em>本指南由 JBC 历次一线实战记录与国际青少年机器人活动标准融合编撰。欢迎各位组织者在每场活动结束后持续复盘沉淀实战经验，共同打磨更专业、更有温度的 JBC 活动体验！</em></p>
+</section>
+    <div class="focus-pager">
+      <button class="fp-btn" id="fp-prev" type="button"><div class="fp-dir">← 上一章</div><div class="fp-name"></div></button>
+      <button class="fp-btn fp-next" id="fp-next" type="button"><div class="fp-dir">下一章 →</div><div class="fp-name"></div></button>
+    </div>
+  </main>
+</div>
+<div class="img-lightbox" id="img-lightbox" title="点击任意处或按 Esc 关闭"><img src="" alt=""></div>
+
+<script>
+(function() {
+  const LEVELS = ['启蒙级A','启蒙级B','启蒙级C','探索级A','探索级B','入门级A','入门级B','新秀级','进阶级','高手级','空'];
+  const getRules = (cans) => ({
+    '启蒙级A': { sheet:'A', ball:12, cup:0,  can:0,    block:0,  box:0, award:1, thumb:3 },
+    '启蒙级B': { sheet:'B', ball:0,  cup:0,  can:0,    block:0,  box:0, award:1, thumb:3 },
+    '启蒙级C': { sheet:'B', ball:0,  cup:0,  can:0,    block:0,  box:0, award:1, thumb:3 },
+    '探索级A': { sheet:'C', ball:0,  cup:48, can:0,    block:4,  box:0, award:1, thumb:3 },
+    '探索级B': { sheet:'C', ball:0,  cup:48, can:0,    block:0,  box:0, award:1, thumb:3 },
+    '入门级A': { sheet:'D', ball:0,  cup:0,  can:cans, block:12, box:0, award:1, thumb:0 },
+    '入门级B': { sheet:'E', ball:0,  cup:0,  can:cans, block:0,  box:0, award:1, thumb:0 },
+    '新秀级':  { sheet:'F', ball:0,  cup:0,  can:cans, block:0,  box:0, award:1, thumb:0 },
+    '进阶级':  { sheet:'F', ball:0,  cup:0,  can:cans, block:12, box:4, award:1, thumb:0 },
+    '高手级':  { sheet:'F', ball:0,  cup:0,  can:cans, block:12, box:4, award:1, thumb:0 },
+    '空':      { sheet:'-', ball:0,  cup:0,  can:0,    block:0,  box:0, award:0, thumb:0 },
+  });
+
+  const DEFAULT_REFS = [
+    ['启蒙级A','启蒙级A'],['启蒙级A','启蒙级A'],['启蒙级C','启蒙级C'],['启蒙级C','启蒙级C'],
+    ['探索级A','探索级B'],['探索级A','探索级B'],['探索级B','探索级B'],['探索级B','高手级'],
+    ['入门级A','入门级A'],['入门级A','入门级A'],['入门级B','入门级B'],['入门级B','入门级B'],
+    ['入门级B','进阶级'], ['新秀级','新秀级'],  ['新秀级','新秀级'],  ['新秀级','新秀级'],
+    ['新秀级','进阶级'],  ['新秀级','进阶级'],  ['进阶级','进阶级'],  ['高手级','高手级'],
+  ];
+
+  let refs = DEFAULT_REFS.map((pair, i) => ({ name: '裁判员' + String(i+1).padStart(2,'0'), am: pair[0], pm: pair[1], custom: {} }));
+  let customMats = [];
+  try {
+    const saved = localStorage.getItem('jbc_custom_mats_v1');
+    if (saved) customMats = JSON.parse(saved);
+  } catch (e) {}
+  function saveCustomMats() {
+    try { localStorage.setItem('jbc_custom_mats_v1', JSON.stringify(customMats)); } catch (e) {}
+  }
+
+  // Toggle custom material box & All-level checkbox sync
+  document.getElementById('btn-toggle-custom').addEventListener('click', () => {
+    const box = document.getElementById('custom-mat-box');
+    box.style.display = (box.style.display === 'none') ? 'block' : 'none';
+  });
+  const lvAll = document.getElementById('cm-lv-all');
+  const lvBoxes = Array.from(document.querySelectorAll('.cm-lv'));
+  lvAll.addEventListener('change', () => lvBoxes.forEach(cb => cb.checked = lvAll.checked));
+  lvBoxes.forEach(cb => cb.addEventListener('change', () => { lvAll.checked = lvBoxes.every(x => x.checked); }));
+
+  document.getElementById('btn-add-custom-mat').addEventListener('click', () => {
+    const nameEl = document.getElementById('cm-name');
+    const name = (nameEl.value || '').trim();
+    if (!name) { nameEl.focus(); nameEl.placeholder = '请先输入物料名称！'; return; }
+    const unit = (document.getElementById('cm-unit').value || '个').trim();
+    const qty = Math.max(0, Number(document.getElementById('cm-qty').value) || 0);
+    const red = Math.max(0, Number(document.getElementById('cm-red').value) || 0);
+    const lvs = lvBoxes.filter(cb => cb.checked).map(cb => cb.value);
+    const id = 'cm_' + Date.now() + '_' + Math.floor(Math.random()*1000);
+    customMats.push({ id, name, unit, qty, red, lvs });
+    saveCustomMats();
+    nameEl.value = '';
+    renderPack();
+  });
+
+  function getCustomVal(refObj, mat) {
+    if (refObj.custom && refObj.custom[mat.id] !== undefined && refObj.custom[mat.id] !== '') {
+      return Math.max(0, Number(refObj.custom[mat.id]) || 0);
+    }
+    return (mat.lvs.includes(refObj.am) || mat.lvs.includes(refObj.pm)) ? mat.qty : 0;
+  }
+
+  // Tab switching
+  document.querySelectorAll('.calc-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.calc-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.calc-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // -------- TAB 1: Packing Calculator --------
+  function renderPack() {
+    const cans = Number(document.getElementById('pack-can-mode').value) || 16;
+    const R = getRules(cans);
+    const thead = document.getElementById('pack-thead');
+    const tbody = document.getElementById('pack-tbody');
+    const tfoot = document.getElementById('pack-tfoot');
+
+    // Render custom material chips
+    const chipsEl = document.getElementById('custom-mat-chips');
+    if (customMats.length === 0) {
+      chipsEl.innerHTML = '<span style="font-size:11.5px;color:#64748B;">暂无自定义物料 · 在上方输入名称（如：纸巾、透明胶、能量之心、3D道具）点击添加即可实时加入分装表</span>';
+    } else {
+      chipsEl.innerHTML = customMats.map((m, idx) =>
+        `<span class="c-chip">${m.name}（${m.qty}${m.unit}/袋 · +${m.red}%冗余 · ${m.lvs.length===10?'全级别':m.lvs.length+'个级别'}）<button type="button" data-rm-mat="${idx}" title="移除该自定义物料">×</button></span>`
+      ).join('');
+      chipsEl.querySelectorAll('[data-rm-mat]').forEach(b => {
+        b.addEventListener('click', (e) => {
+          const idx = Number(e.target.dataset.rmMat);
+          const removed = customMats.splice(idx, 1)[0];
+          refs.forEach(r => { if (r.custom && removed) delete r.custom[removed.id]; });
+          saveCustomMats();
+          renderPack();
+        });
+      });
+    }
+
+    // Dynamic Table Header
+    thead.innerHTML = `<tr>
+      <th>序号</th><th>裁判代号</th><th>上午场级别</th><th>下午场级别</th><th>状态</th>
+      <th>上午单</th><th>下午单</th>
+      <th>乒乓球</th><th>飞叠杯</th><th>易拉罐</th><th>方块</th><th>纸盒</th>
+      <th>颁奖贴</th><th>大拇指贴</th><th>胸牌/笔/板夹/马甲/检录/计时器</th>
+      ${customMats.map(m => `<th class="custom-col-th">${m.name}<br><span style="font-size:10px;font-weight:400;">(${m.unit}/+${m.red}%)</span></th>`).join('')}
+      <th>删</th>
+    </tr>`;
+
+    let sum = { ball:0, cup:0, can:0, block:0, box:0, award:0, thumb:0, fixed:0, cross:0 };
+    const cmSum = {};
+    customMats.forEach(m => cmSum[m.id] = 0);
+
+    tbody.innerHTML = refs.map((r, i) => {
+      const a = R[r.am] || R['空'];
+      const b = R[r.pm] || R['空'];
+      const isCross = (r.am !== r.pm && r.am !== '空' && r.pm !== '空');
+      if (isCross) sum.cross++;
+      const ball = Math.max(a.ball, b.ball);
+      const cup = Math.max(a.cup, b.cup);
+      const can = Math.max(a.can, b.can);
+      const block = Math.max(a.block, b.block);
+      const box = Math.max(a.box, b.box);
+      const award = Math.max(a.award, b.award);
+      const thumb = Math.max(a.thumb, b.thumb);
+      sum.ball += ball; sum.cup += cup; sum.can += can; sum.block += block; sum.box += box; sum.award += award; sum.thumb += thumb; sum.fixed += 1;
+
+      const cmCells = customMats.map(m => {
+        const v = getCustomVal(r, m);
+        cmSum[m.id] += v;
+        return `<td><input type="number" min="0" class="custom-num-in" value="${v}" data-ci="${i}" data-mid="${m.id}"></td>`;
+      }).join('');
+
+      const opt = (sel) => LEVELS.map(l => `<option value="${l}" ${l===sel?'selected':''}>${l}</option>`).join('');
+      return `<tr class="${isCross?'cross-row':''}">
+        <td><strong>${i+1}</strong></td>
+        <td><input type="text" value="${r.name}" data-i="${i}" data-k="name" style="width:74px;text-align:center;"></td>
+        <td><select data-i="${i}" data-k="am">${opt(r.am)}</select></td>
+        <td><select data-i="${i}" data-k="pm">${opt(r.pm)}</select></td>
+        <td>${isCross?'<strong style="color:#B45309;">⚠️ 跨级</strong>':'同级'}</td>
+        <td>${a.sheet}</td><td>${b.sheet}</td>
+        <td>${ball||'-'}</td><td>${cup||'-'}</td><td>${can||'-'}</td><td>${block||'-'}</td><td>${box||'-'}</td>
+        <td>${award||'-'}</td><td>${thumb||'-'}</td><td>各 1</td>
+        ${cmCells}
+        <td><button class="del-btn" data-del="${i}" type="button">×</button></td>
+      </tr>`;
+    }).join('');
+
+    const rec = {
+      ball: Math.ceil(sum.ball * 1.2),
+      cup: Math.ceil(sum.cup * 1.2),
+      can: Math.ceil(sum.can * 1.5),
+      block: Math.ceil(sum.block * 1.2),
+      box: Math.ceil(sum.box * 1.2),
+      award: Math.ceil(sum.award * 1.15),
+      thumb: Math.ceil(sum.thumb * 1.15),
+      pen: Math.ceil(sum.fixed * 1.5),
+      clip: Math.ceil(sum.fixed * 1.1),
+      watch: Math.ceil(sum.fixed * 1.2),
+    };
+
+    tfoot.innerHTML = `
+      <tr class="sum-net">
+        <td colspan="7">净需求合计（共 ${refs.length} 袋 · 含 ${sum.cross} 袋跨级）</td>
+        <td>${sum.ball}</td><td>${sum.cup}</td><td>${sum.can}</td><td>${sum.block}</td><td>${sum.box}</td>
+        <td>${sum.award}</td><td>${sum.thumb}</td><td>各 ${sum.fixed}</td>
+        ${customMats.map(m => `<td>${cmSum[m.id]} ${m.unit}</td>`).join('')}
+        <td></td>
+      </tr>
+      <tr class="sum-rec">
+        <td colspan="7">含实测冗余率建议出库总量（罐/笔+50%，杯/块/盒/表+20%，板夹+10%）</td>
+        <td>${rec.ball}</td><td>${rec.cup}</td><td>${rec.can}</td><td>${rec.block}</td><td>${rec.box}</td>
+        <td>${rec.award}</td><td>${rec.thumb}</td><td>笔${rec.pen}/夹${rec.clip}/表${rec.watch}</td>
+        ${customMats.map(m => `<td>${Math.ceil(cmSum[m.id]*(1+m.red/100))} ${m.unit}</td>`).join('')}
+        <td></td>
+      </tr>`;
+
+    const customKpis = customMats.map(m => {
+      const n = cmSum[m.id];
+      const rVal = Math.ceil(n * (1 + m.red/100));
+      return `<div class="kpi" style="border-left-color:#2563EB;background:#EFF6FF;"><div class="k-lbl">🧩 ${m.name}（+${m.red}%冗余）</div><div class="k-val">${rVal} ${m.unit}</div><div class="k-sub">净需求 ${n} ${m.unit}（自定义物料）</div></div>`;
+    }).join('');
+
+    document.getElementById('pack-kpis').innerHTML = `
+      <div class="kpi"><div class="k-lbl">裁判袋总数 / 跨级警示</div><div class="k-val">${refs.length} 袋</div><div class="k-sub">跨级换场：${sum.cross} 袋（需双场配齐）</div></div>
+      <div class="kpi" style="border-left-color:#E5484D;"><div class="k-lbl">空易拉罐（+50%冗余）</div><div class="k-val">${rec.can} 个</div><div class="k-sub">净需求 ${sum.can} 个（要求厂方封盖）</div></div>
+      <div class="kpi" style="border-left-color:#0D9488;"><div class="k-lbl">飞叠杯（+20%冗余）</div><div class="k-val">${rec.cup} 个</div><div class="k-sub">净需求 ${sum.cup} 个（防单摞异规）</div></div>
+      <div class="kpi" style="border-left-color:#D97706;"><div class="k-lbl">EVA方块 / 纸盒（+20%）</div><div class="k-val">${rec.block} / ${rec.box}</div><div class="k-sub">乒乓球建议 ${rec.ball} 个</div></div>
+      <div class="kpi" style="border-left-color:#7C3AED;"><div class="k-lbl">签字笔 / 厨房计时器 / 板夹</div><div class="k-val">${rec.pen} / ${rec.watch} / ${rec.clip}</div><div class="k-sub">红马甲建议 ${sum.fixed + 20} 件（+20余量）</div></div>
+      ${customKpis}`;
+
+    tbody.querySelectorAll('select, input[data-k]').forEach(el => {
+      el.addEventListener('change', (e) => {
+        refs[Number(e.target.dataset.i)][e.target.dataset.k] = e.target.value;
+        renderPack();
+      });
+    });
+    tbody.querySelectorAll('.custom-num-in').forEach(el => {
+      el.addEventListener('change', (e) => {
+        const ri = Number(e.target.dataset.ci);
+        if (!refs[ri].custom) refs[ri].custom = {};
+        refs[ri].custom[e.target.dataset.mid] = Math.max(0, Number(e.target.value) || 0);
+        renderPack();
+      });
+    });
+    tbody.querySelectorAll('.del-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        refs.splice(Number(e.target.dataset.del), 1);
+        renderPack();
+      });
+    });
+  }
+
+  document.getElementById('pack-can-mode').addEventListener('change', renderPack);
+  document.getElementById('btn-add-ref').addEventListener('click', () => {
+    refs.push({ name: '裁判员' + String(refs.length+1).padStart(2,'0'), am: '新秀级', pm: '新秀级', custom: {} });
+    renderPack();
+  });
+  document.getElementById('btn-reset-pack').addEventListener('click', () => {
+    refs = DEFAULT_REFS.map((p, i) => ({ name: '裁判员' + String(i+1).padStart(2,'0'), am: p[0], pm: p[1], custom: {} }));
+    customMats = [];
+    saveCustomMats();
+    renderPack();
+  });
+  document.getElementById('btn-export-pack').addEventListener('click', () => {
+    const cans = Number(document.getElementById('pack-can-mode').value) || 16;
+    const R = getRules(cans);
+    const hdr = ['序号','裁判代号','上午场','下午场','是否跨级','上午计分单','下午计分单','乒乓球','飞叠杯','易拉罐','方块','纸盒','颁奖贴纸','大拇指贴纸','裁判胸牌','笔','板夹','马甲','检录标签','厨房计时器'].concat(customMats.map(m => `${m.name}(${m.unit})`));
+    const rows = [hdr];
+    refs.forEach((r, i) => {
+      const a = R[r.am] || R['空'], b = R[r.pm] || R['空'];
+      const cr = (r.am !== r.pm && r.am !== '空' && r.pm !== '空') ? '跨级' : '同级';
+      const base = [i+1, r.name, r.am, r.pm, cr, a.sheet, b.sheet, Math.max(a.ball,b.ball), Math.max(a.cup,b.cup), Math.max(a.can,b.can), Math.max(a.block,b.block), Math.max(a.box,b.box), Math.max(a.award,b.award), Math.max(a.thumb,b.thumb), 1,1,1,1,1,1];
+      rows.push(base.concat(customMats.map(m => getCustomVal(r, m))));
+    });
+    const csv = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'JBC裁判物料分装表.csv';
+    a.click();
+  });
+
+  // -------- TAB 2: Venue & Volunteers Calculator --------
+  function renderVenue() {
+    const vals = {};
+    document.querySelectorAll('.v-in').forEach(el => vals[el.dataset.lv] = Math.max(0, Number(el.value) || 0));
+    const ppl = Math.max(1, Number(document.getElementById('v-ppl').value) || 2);
+    const tier = document.getElementById('v-tier').value;
+    const totalTeams = Object.values(vals).reduce((s,v) => s+v, 0);
+    const students = Math.round(totalTeams * ppl);
+    const areaMin = Math.round(students * 3 + 500);
+    const areaRec = Math.round(students * 4 + 500);
+
+    // Referees: QB 3 teams/ref, others 4 teams/ref (QA can be 4 per Beijing plan or 2 for ultra-low age)
+    const refCnt = Math.ceil(vals.QA/4) + Math.ceil(vals.QB/3) + Math.ceil(vals.QC/4)
+                 + Math.ceil(vals.TA/4) + Math.ceil(vals.TB/4)
+                 + Math.ceil(vals.RA/4) + Math.ceil(vals.RB/4)
+                 + Math.ceil(vals.X/4)  + Math.ceil(vals.J/4) + Math.ceil(vals.G/4);
+    const refWithReserve = Math.ceil(refCnt * 1.1);
+    const orderVol = Math.max(8, Math.ceil(students / 28));
+    const scoringVol = tier === 'intl' ? Math.max(12, Math.ceil(totalTeams / 18)) : (tier === 'asia' ? Math.max(6, Math.ceil(totalTeams / 35)) : Math.max(2, Math.ceil(totalTeams / 60)));
+    const ceremonyVol = tier === 'intl' ? 12 : (tier === 'asia' ? 8 : 4);
+    const totalVol = refWithReserve + orderVol + scoringVol + ceremonyVol;
+
+    document.getElementById('venue-kpis').innerHTML = `
+      <div class="kpi"><div class="k-lbl">单场总队伍 / 预计学生</div><div class="k-val">${totalTeams} 队</div><div class="k-sub">约 ${students} 名学生（1队1图）</div></div>
+      <div class="kpi" style="border-left-color:#059669;"><div class="k-lbl">建议净场馆面积</div><div class="k-val">${areaRec} ㎡</div><div class="k-sub">紧凑下限 ${areaMin} ㎡（含500㎡领队区）</div></div>
+      <div class="kpi" style="border-left-color:#E5484D;"><div class="k-lbl">裁判志愿者（含10%机动）</div><div class="k-val">${refWithReserve} 人</div><div class="k-sub">基础点位 ${refCnt} 个（红马甲备 ${refWithReserve+20} 件）</div></div>
+      <div class="kpi" style="border-left-color:#D97706;"><div class="k-lbl">全员志愿者建议总量</div><div class="k-val">${totalVol} 人</div><div class="k-sub">秩序 ${orderVol} · 成统 ${scoringVol} · 仪式 ${ceremonyVol}</div></div>`;
+
+    document.getElementById('venue-detail').innerHTML = `
+      <strong>📋 关键后勤与马甲采购速算：</strong><br>
+      • <strong>马甲采购（每色自动 +20 余量）</strong>：裁判红马甲 <strong>${refWithReserve + 20}</strong> 件 ｜ 秩序绿马甲 <strong>${orderVol + 20}</strong> 件 ｜ 成统黄马甲 <strong>${scoringVol + 20}</strong> 件 ｜ 学生白马甲 <strong>${Math.ceil(students * 1.05)}</strong> 件。<br>
+      • <strong>饮水与餐票基准</strong>：志愿者及工作人员矿泉水约 <strong>${Math.ceil((totalVol + 15) * 2)}</strong> 瓶，自助午餐保底报数（按 90%）约 <strong>${Math.ceil((totalVol + 15) * 0.9)}</strong> 份。<br>
+      • <strong>保洁与场务</strong>：建议配专职保洁 <strong>${areaRec >= 2000 ? 4 : 2}</strong> 人、换图机动员 <strong>${totalTeams >= 150 ? 2 : 1}</strong> 人、独立充电带至少 <strong>2</strong> 条（夹护探索/入门/新秀以上）。`;
+  }
+  document.querySelectorAll('.v-in, #v-ppl, #v-tier').forEach(el => el.addEventListener('input', renderVenue));
+
+  // -------- TAB 3: Awards & Trophies Calculator --------
+  const AWARD_RATES = [
+    { lv:'QA',  name:'启蒙级A',   g:0,    p1:0.73, p2:0.19, p3:0.08, trophy:false, pin:true },
+    { lv:'QBC', name:'启蒙级B/C', g:0,    p1:0.92, p2:0.06, p3:0.02, trophy:false, pin:true },
+    { lv:'TAB', name:'探索级A/B', g:0,    p1:0.85, p2:0.10, p3:0.05, trophy:false, pin:true },
+    { lv:'RA',  name:'入门级A',   g:0,    p1:0.85, p2:0.12, p3:0.03, trophy:false, pin:false },
+    { lv:'RB',  name:'入门级B',   g:0,    p1:0.78, p2:0.12, p3:0.10, trophy:false, pin:false },
+    { lv:'X',   name:'新秀级',    g:0.53, p1:0.24, p2:0.12, p3:0.11, trophy:true,  pin:false },
+    { lv:'J',   name:'进阶级',    g:0.53, p1:0.25, p2:0.16, p3:0.06, trophy:true,  pin:false },
+    { lv:'G',   name:'高手级',    g:0.60, p1:0.30, p2:0.08, p3:0.02, trophy:true,  pin:false },
+  ];
+  function renderAwards() {
+    const buf = 1 + (Math.max(0, Number(document.getElementById('a-buf').value) || 0) / 100);
+    const inMap = {};
+    document.querySelectorAll('.a-in').forEach(el => inMap[el.dataset.lv] = Math.max(0, Number(el.value) || 0));
+    let tot = { ppl:0, g:0, p1:0, p2:0, p3:0, trophy:0, pin:0 };
+    const rowsHtml = AWARD_RATES.map(r => {
+      const n = inMap[r.lv] || 0;
+      const g = Math.ceil(n * r.g * buf);
+      const p1 = Math.ceil(n * r.p1 * buf);
+      const p2 = Math.ceil(n * r.p2 * buf);
+      const p3 = Math.ceil(n * r.p3 * buf);
+      const tr = r.trophy ? g : 0;
+      const pn = r.pin ? p1 : 0;
+      tot.ppl += n; tot.g += g; tot.p1 += p1; tot.p2 += p2; tot.p3 += p3; tot.trophy += tr; tot.pin += pn;
+      return `<tr><td><strong>${r.name}</strong></td><td>${n}</td><td>${g||'-'}</td><td>${p1||'-'}</td><td>${p2||'-'}</td><td>${p3||'-'}</td><td>${tr||'-'}</td><td>${pn||'-'}</td></tr>`;
+    }).join('');
+    document.getElementById('awards-tbody').innerHTML = rowsHtml +
+      `<tr class="sum-rec"><td>建议采购合计</td><td>${tot.ppl}</td><td>${tot.g}</td><td>${tot.p1}</td><td>${tot.p2}</td><td>${tot.p3}</td><td>${tot.trophy}</td><td>${tot.pin}</td></tr>`;
+    document.getElementById('awards-kpis').innerHTML = `
+      <div class="kpi" style="border-left-color:#D97706;"><div class="k-lbl">金奖牌 / 金奖奖杯</div><div class="k-val">${tot.g} / ${tot.trophy}</div><div class="k-sub">同步采购分级别奖杯贴纸 ${tot.trophy} 张</div></div>
+      <div class="kpi" style="border-left-color:#1D63DC;"><div class="k-lbl">一等奖牌</div><div class="k-val">${tot.p1} 枚</div><div class="k-sub">含低龄荣誉胸章 ${tot.pin} 枚</div></div>
+      <div class="kpi" style="border-left-color:#64748B;"><div class="k-lbl">二等奖牌 / 三等奖牌</div><div class="k-val">${tot.p2} / ${tot.p3}</div><div class="k-sub">总奖牌采购约 ${tot.g+tot.p1+tot.p2+tot.p3} 枚</div></div>
+      <div class="kpi" style="border-left-color:#059669;"><div class="k-lbl">覆盖总参与人数</div><div class="k-val">${tot.ppl} 人</div><div class="k-sub">已含 ${Math.round((buf-1)*100)}% 动态损耗冗余</div></div>`;
+  }
+  document.querySelectorAll('.a-in, #a-buf').forEach(el => el.addEventListener('input', renderAwards));
+
+  // -------- TAB 4: Schedule & Announcement Generator --------
+  function addMin(hhmm, delta) {
+    const [h, m] = (hhmm || '10:30').split(':').map(Number);
+    let tot = (h * 60 + m + delta + 1440) % 1440;
+    return String(Math.floor(tot / 60)).padStart(2, '0') + ':' + String(tot % 60).padStart(2, '0');
+  }
+  function renderTimer() {
+    const start = document.getElementById('t-start').value || '10:30';
+    const dur = Number(document.getElementById('t-dur').value) || 90;
+    const lang = document.getElementById('t-lang').value;
+    const tVol = addMin(start, -105);
+    const tIn = addMin(start, -45);
+    const tOpen = addMin(start, -15);
+    const t60 = addMin(start, dur - 60);
+    const t30 = addMin(start, dur - 30);
+    const t15 = addMin(start, dur - 15);
+    const t05 = addMin(start, dur - 5);
+    const tEnd = addMin(start, dur);
+
+    document.getElementById('timer-kpis').innerHTML = `
+      <div class="kpi"><div class="k-lbl">志愿者报到 / 队员入场</div><div class="k-val">${tVol} / ${tIn}</div><div class="k-sub">开幕及四步序发布：${tOpen}</div></div>
+      <div class="kpi" style="border-left-color:#0D9488;"><div class="k-lbl">正式计时起止</div><div class="k-val">${start} – ${tEnd}</div><div class="k-sub">总时长 ${dur} 分钟</div></div>
+      <div class="kpi" style="border-left-color:#D97706;"><div class="k-lbl">四大必播倒计时节点</div><div class="k-val">${t60} · ${t30}</div><div class="k-sub">冲刺节点：${t15}（15分）· ${t05}（5分）</div></div>`;
+
+    if (lang === 'zh') {
+      document.getElementById('timer-script').value = [
+        `【筹备节点】${tVol} 志愿者提前15分报到 ｜ ${tIn} 队员入场检录 ｜ ${tOpen} 开幕与任务发布（1.讲标准→2.领队离场→3.发单复述→4.统一计时）`,
+        ``,
+        `【${start} 正式开始】各位挑战者请注意，现在时间是 ${start}。本次挑战总时长 ${dur} 分钟，预计于 ${tEnd} 结束。计时正式开始，祝大家好运！`,
+        `【${t60} 剩余 1 小时】现在时间 ${t60}，距离本次挑战结束还有 1 小时。时间充裕，请稳步调试、按序向裁判申请验证！`,
+        `【${t30} 剩余 30 分钟】现在时间 ${t30}，距离挑战结束还有 30 分钟！请各支队伍抓紧冲刺，尚未提交已完单据的裁判请尽快核对。`,
+        `【${t15} 剩余 15 分钟】现在时间 ${t15}，最后 15 分钟！请各位队员完成最后一轮调试与签字确认，做好收尾准备。`,
+        `【${t05} 剩余 5 分钟】现在时间 ${t05}，最后 5 分钟倒计时！请全体裁判员准备核对最终签字并整理场地道具。`,
+        `【${tEnd} 挑战结束】时间到！请所有队员停止操作（正在运行的全自主机器人可等待本次运行结束），有序整理器材并听从领队引导！`
+      ].join('\n');
+    } else {
+      document.getElementById('timer-script').value = [
+        `[Schedule] ${tVol} Volunteer Check-in | ${tIn} Team Check-in | ${tOpen} Opening & 4-Step Mission Briefing`,
+        ``,
+        `[${start} START] Attention all challengers! It is now ${start}. Your ${dur}-minute challenge officially begins and will conclude at ${tEnd}. Good luck!`,
+        `[${t60} 60 MIN LEFT] Time check: ${t60}. You have 1 hour remaining. Keep testing and collaborating with your team!`,
+        `[${t30} 30 MIN LEFT] Time check: ${t30}. 30 minutes remaining! Please manage your remaining attempts wisely.`,
+        `[${t15} 15 MIN LEFT] Time check: ${t15}. Final 15 minutes! Judges, please verify signed score sheets promptly.`,
+        `[${t05} 5 MIN LEFT] Time check: ${t05}. Only 5 minutes left! Wrap up your final runs and confirm scores with your judge.`,
+        `[${tEnd} FINISH] Time is up! Please stop programming and tidy up your area. Judges, submit all verified score sheets to the scoring hub.`
+      ].join('\n');
+    }
+  }
+  document.querySelectorAll('#t-start, #t-dur, #t-lang').forEach(el => el.addEventListener('input', renderTimer));
+  document.getElementById('btn-copy-script').addEventListener('click', () => {
+    const ta = document.getElementById('timer-script');
+    ta.select();
+    if (navigator.clipboard) navigator.clipboard.writeText(ta.value);
+    const b = document.getElementById('btn-copy-script');
+    b.textContent = '✅ 已复制到剪贴板';
+    setTimeout(() => b.textContent = '📋 一键复制完整播报稿', 1800);
+  });
+
+  // Initial renders
+  renderPack();
+  renderVenue();
+  renderAwards();
+  renderTimer();
+})();
+</script>
+
+
+<script>
+(function() {
+  const sections = Array.from(document.querySelectorAll('section.chapter-sec'));
+  const tocLinks = Array.from(document.querySelectorAll('aside.sidebar .toc-link'));
+  const progBar = document.getElementById('read-progress');
+  const btnAll = document.getElementById('mode-all');
+  const btnFocus = document.getElementById('mode-focus');
+  const btnFontStd = document.getElementById('font-std');
+  const btnFontLg = document.getElementById('font-lg');
+  const searchInp = document.getElementById('toc-search');
+  const fpPrev = document.getElementById('fp-prev');
+  const fpNext = document.getElementById('fp-next');
+
+  let focusIdx = 0;
+
+  // Reading progress bar
+  function updateProgress() {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+    if (progBar) progBar.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // Active TOC highlight helper
+  function setActiveToc(secId) {
+    tocLinks.forEach(a => {
+      const target = (a.getAttribute('href') || '').slice(1);
+      a.classList.toggle('active', target === secId);
+    });
+  }
+
+  // Scrollspy in Full Scroll Mode (also tracks current chapter for seamless Focus Mode switch!)
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (document.body.classList.contains('focus-mode')) return;
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          const idx = sections.indexOf(en.target);
+          if (idx >= 0) focusIdx = idx;
+          const sid = en.target.dataset.sec;
+          if (sid && sid !== 'intro') setActiveToc(sid);
+        }
+      });
+    }, { rootMargin: '-12% 0px -72% 0px', threshold: 0 });
+    sections.forEach(s => io.observe(s));
+  }
+
+  // Focus Mode (Single Chapter Reading)
+  function showFocusChapter(idx, scrollTop = true) {
+    focusIdx = Math.max(0, Math.min(sections.length - 1, idx));
+    sections.forEach((s, i) => s.classList.toggle('is-focused', i === focusIdx));
+    const cur = sections[focusIdx];
+    if (cur) setActiveToc(cur.dataset.sec);
+    if (fpPrev) {
+      fpPrev.disabled = focusIdx === 0;
+      fpPrev.querySelector('.fp-name').textContent = focusIdx > 0 ? sections[focusIdx - 1].dataset.title : '已是首页';
+    }
+    if (fpNext) {
+      fpNext.disabled = focusIdx === sections.length - 1;
+      fpNext.querySelector('.fp-name').textContent = focusIdx < sections.length - 1 ? sections[focusIdx + 1].dataset.title : '已是末章';
+    }
+    if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function setMode(mode) {
+    const isFocus = mode === 'focus';
+    document.body.classList.toggle('focus-mode', isFocus);
+    btnAll.classList.toggle('active', !isFocus);
+    btnFocus.classList.toggle('active', isFocus);
+    try { localStorage.setItem('jbc_read_mode', mode); } catch(e) {}
+    if (isFocus) showFocusChapter(focusIdx, false);
+  }
+
+  btnAll.addEventListener('click', () => setMode('all'));
+  btnFocus.addEventListener('click', () => setMode('focus'));
+  if (fpPrev) fpPrev.addEventListener('click', () => showFocusChapter(focusIdx - 1));
+  if (fpNext) fpNext.addEventListener('click', () => showFocusChapter(focusIdx + 1));
+
+  // Intercept internal anchor clicks cleanly in Focus Mode
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if (!el) return;
+    const sec = el.closest('section.chapter-sec');
+    if (sec) {
+      const idx = sections.indexOf(sec);
+      if (idx >= 0) focusIdx = idx;
+      if (document.body.classList.contains('focus-mode')) {
+        e.preventDefault();
+        showFocusChapter(idx, false);
+        setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+      }
+    }
+  });
+
+  // Font size comfort toggle
+  function setFontSize(sz) {
+    const lg = sz === 'lg';
+    document.body.classList.toggle('font-lg', lg);
+    btnFontStd.classList.toggle('active', !lg);
+    btnFontLg.classList.toggle('active', lg);
+    try { localStorage.setItem('jbc_font_size', sz); } catch(e) {}
+  }
+  btnFontStd.addEventListener('click', () => setFontSize('std'));
+  btnFontLg.addEventListener('click', () => setFontSize('lg'));
+  try {
+    if (localStorage.getItem('jbc_font_size') === 'lg') setFontSize('lg');
+    if (location.hash) {
+      const targetEl = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      const targetSec = targetEl ? targetEl.closest('section.chapter-sec') : null;
+      if (targetSec) focusIdx = Math.max(0, sections.indexOf(targetSec));
+    }
+    if (localStorage.getItem('jbc_read_mode') === 'focus') setMode('focus');
+  } catch(e) {}
+
+  // Quick TOC filter
+  if (searchInp) {
+    searchInp.addEventListener('input', () => {
+      const q = searchInp.value.trim().toLowerCase();
+      tocLinks.forEach(a => {
+        a.classList.toggle('toc-hidden', q !== '' && !a.textContent.toLowerCase().includes(q));
+      });
+    });
+  }
+
+  // Click-to-zoom lightbox for diagrams & photos
+  const lb = document.getElementById('img-lightbox');
+  const lbImg = lb ? lb.querySelector('img') : null;
+  if (lb && lbImg) {
+    document.querySelectorAll('figure.diagram img').forEach(img => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lb.classList.add('open');
+      });
+    });
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('open'); });
+  }
+})();
+</script>
+
+</body>
+</html>
